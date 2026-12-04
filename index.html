@@ -1,0 +1,1580 @@
+<title>Mira Agro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* ============================================================
+   MIRA AGRO — B2B food-commodities export site
+   Layout: sticky header · full-bleed hero band · centered 1120px
+   content column with whitespace-forward sectioning · slide-in
+   spec drawer from inline-end · floating WhatsApp dock.
+   All colors are tokens; RTL handled with logical properties.
+   ============================================================ */
+:root{
+  /* Color — brand */
+  --forest:#1B4332;        /* primary */
+  --forest-700:#245239;
+  --forest-300:#4f7a63;
+  --gold:#D4A373;          /* accent */
+  --gold-ink:#8a5a2f;      /* accessible gold-family text on cream */
+  --cream:#FAF8F5;         /* background */
+  --slate:#1F2937;         /* text */
+
+  /* Semantic surfaces (light) */
+  --bg:var(--cream);
+  --bg-band:#f1ede6;
+  --surface:#ffffff;
+  --surface-2:#f6f2ec;
+  --fg:var(--slate);
+  --fg-muted:#5b6470;
+  --fg-faint:#848d98;
+  --line:#e4ddd2;
+  --line-strong:#d2c8b8;
+  --brand:var(--forest);
+  --brand-contrast:#ffffff;
+  --accent:var(--gold);
+  --accent-ink:var(--gold-ink);
+  --ring:#4f7a63;
+  --shadow:0 1px 2px rgba(31,41,55,.05),0 10px 30px -12px rgba(27,67,50,.18);
+  --shadow-lg:0 30px 60px -24px rgba(27,67,50,.35);
+  --radius:14px;
+  --radius-lg:22px;
+  --maxw:1120px;
+  --header-h:68px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1a15;
+    --bg-band:#13241c;
+    --surface:#172a21;
+    --surface-2:#132019;
+    --fg:#eef2ee;
+    --fg-muted:#aebbb2;
+    --fg-faint:#7f8d85;
+    --line:#26382e;
+    --line-strong:#32493b;
+    --brand:#2f6b4d;
+    --brand-contrast:#f2f7f3;
+    --accent:#e0b589;
+    --accent-ink:#e8c6a2;
+    --ring:#5fa07f;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.6);
+    --shadow-lg:0 34px 70px -26px rgba(0,0,0,.75);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a15;
+  --bg-band:#13241c;
+  --surface:#172a21;
+  --surface-2:#132019;
+  --fg:#eef2ee;
+  --fg-muted:#aebbb2;
+  --fg-faint:#7f8d85;
+  --line:#26382e;
+  --line-strong:#32493b;
+  --brand:#2f6b4d;
+  --brand-contrast:#f2f7f3;
+  --accent:#e0b589;
+  --accent-ink:#e8c6a2;
+  --ring:#5fa07f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.6);
+  --shadow-lg:0 34px 70px -26px rgba(0,0,0,.75);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+html[lang="ar"] body{
+  font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif;
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+/* keep technical tokens LTR even in RTL */
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px;border-radius:6px}
+
+.wrap{
+  max-width:var(--maxw);margin-inline:auto;
+  padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));
+}
+.eyebrow{
+  font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-ink);display:inline-block;margin-bottom:.6rem;
+}
+html[lang="ar"] .eyebrow{letter-spacing:0}
+.section{padding-block:clamp(3.2rem,7vw,5.5rem)}
+.section-head{max-width:640px;margin-bottom:2.4rem}
+.section-head p{color:var(--fg-muted);margin-top:.7rem;font-size:1.05rem}
+.band{background:var(--bg-band)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;justify-content:center;
+  font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;
+  padding:.8rem 1.4rem;border-radius:999px;border:1.5px solid transparent;
+  transition:transform .15s ease,background .2s ease,box-shadow .2s ease,border-color .2s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:var(--brand-contrast);box-shadow:var(--shadow)}
+.btn-primary:hover{background:var(--forest-700)}
+.btn-accent{background:var(--accent);color:#2a1a0b}
+.btn-accent:hover{filter:brightness(1.05)}
+.btn-ghost{background:transparent;border-color:var(--line-strong);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-sm{padding:.55rem 1rem;font-size:.85rem}
+.btn .ico{width:18px;height:18px;flex:none}
+/* mirror directional glyphs in RTL */
+html[dir="rtl"] .flip{transform:scaleX(-1)}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:40;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.3) blur(12px);
+  border-block-end:1px solid var(--line);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--bg)}
+.nav{display:flex;align-items:center;gap:1.2rem;height:var(--header-h)}
+.brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.18rem;letter-spacing:-.02em;color:var(--fg)}
+.brand .mark{width:34px;height:34px;flex:none}
+.brand small{display:block;font-size:.58rem;font-weight:600;letter-spacing:.22em;color:var(--accent-ink);text-transform:uppercase;margin-top:-2px}
+html[lang="ar"] .brand small{letter-spacing:.05em}
+.nav-links{display:flex;gap:.3rem;margin-inline-start:auto}
+.nav-links a{
+  padding:.5rem .8rem;border-radius:8px;font-size:.92rem;font-weight:600;color:var(--fg-muted);
+  transition:color .15s,background .15s;
+}
+.nav-links a:hover{color:var(--brand);background:var(--surface-2)}
+.nav-tools{display:flex;align-items:center;gap:.55rem}
+.lang-switch{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-switch button{
+  font-family:inherit;border:0;background:transparent;cursor:pointer;color:var(--fg-muted);
+  padding:.4rem .62rem;font-size:.78rem;font-weight:700;letter-spacing:.03em;
+}
+.lang-switch button[aria-pressed="true"]{background:var(--brand);color:var(--brand-contrast)}
+.theme-btn{
+  width:38px;height:38px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);
+  cursor:pointer;color:var(--fg-muted);display:inline-flex;align-items:center;justify-content:center;
+}
+.theme-btn:hover{color:var(--brand);border-color:var(--brand)}
+.theme-btn svg{width:18px;height:18px}
+.hamburger{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;color:var(--fg)}
+.hamburger svg{width:22px;height:22px}
+
+/* mobile nav drawer */
+.mnav{position:fixed;inset:0;z-index:60;visibility:hidden}
+.mnav[data-open="true"]{visibility:visible}
+.mnav-scrim{position:absolute;inset:0;background:rgba(10,20,15,.5);opacity:0;transition:opacity .25s}
+.mnav[data-open="true"] .mnav-scrim{opacity:1}
+.mnav-panel{
+  position:absolute;inset-block:0;inset-inline-end:0;width:min(84vw,340px);
+  background:var(--bg);box-shadow:var(--shadow-lg);
+  padding:calc(env(safe-area-inset-top,0px) + 1.2rem) 1.4rem 1.4rem;
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;gap:.3rem;
+}
+html[dir="rtl"] .mnav-panel{transform:translateX(-100%)}
+.mnav[data-open="true"] .mnav-panel{transform:translateX(0)}
+.mnav-panel a{padding:.85rem .4rem;font-size:1.05rem;font-weight:600;border-block-end:1px solid var(--line);color:var(--fg)}
+.mnav-close{align-self:flex-end;width:40px;height:40px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;color:var(--fg);margin-bottom:.5rem}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#f3efe8;
+  background:
+    radial-gradient(120% 90% at 85% -10%,rgba(212,163,115,.28),transparent 55%),
+    linear-gradient(160deg,#143227 0%,#1B4332 48%,#12291f 100%);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + clamp(3rem,7vw,5rem));
+  padding-bottom:clamp(3rem,7vw,5rem);
+}
+.hero-grain{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;letter-spacing:.04em;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:.4rem .85rem;border-radius:999px;margin-bottom:1.3rem}
+.hero-kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);color:#fff;letter-spacing:-.025em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{margin-top:1.1rem;font-size:clamp(1.02rem,1.6vw,1.2rem);color:#d9e2db;max-width:42ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.hero-visual{position:relative}
+.hero-visual svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 50px rgba(0,0,0,.4))}
+
+/* trust strip */
+.trust{background:rgba(0,0,0,.18);border-block-start:1px solid rgba(255,255,255,.1)}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:.6rem 2rem;padding-block:1rem}
+.trust-item{display:inline-flex;align-items:center;gap:.55rem;font-size:.86rem;color:#e7ece7;font-weight:500}
+.trust-item svg{width:18px;height:18px;color:var(--gold);flex:none}
+
+/* ---------- Market cards ---------- */
+.market-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.mcard{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;box-shadow:var(--shadow);
+  transition:transform .2s,border-color .2s;
+}
+.mcard:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.mcard .flag{font-size:1.9rem;line-height:1}
+.mcard h3{font-size:1.1rem}
+.mcard .route{font-size:.88rem;color:var(--fg-muted)}
+.mcard .meta{margin-top:auto;display:flex;flex-direction:column;gap:.45rem;padding-top:.7rem;border-block-start:1px dashed var(--line-strong)}
+.mcard .meta div{display:flex;justify-content:space-between;gap:.5rem;font-size:.82rem}
+.mcard .meta span:first-child{color:var(--fg-faint)}
+.mcard .meta span:last-child{font-weight:600;text-align:end}
+.incoterms{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.3rem}
+.chip{font-size:.68rem;font-weight:700;letter-spacing:.03em;padding:.2rem .5rem;border-radius:6px;background:var(--surface-2);color:var(--accent-ink);border:1px solid var(--line)}
+.markets-note{margin-top:1.3rem;color:var(--fg-muted);font-size:.95rem;font-style:italic}
+
+/* route map */
+.routemap{margin-top:2.5rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow)}
+.routemap svg{width:100%;height:auto;max-height:420px}
+
+/* ---------- Products ---------- */
+.filter-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}
+.filter-tabs button{
+  font-family:inherit;font-weight:600;font-size:.9rem;cursor:pointer;
+  padding:.55rem 1.1rem;border-radius:999px;border:1.5px solid var(--line-strong);
+  background:var(--surface);color:var(--fg-muted);transition:all .18s;
+}
+.filter-tabs button[aria-pressed="true"]{background:var(--brand);color:var(--brand-contrast);border-color:var(--brand)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.pcard{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
+}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.pcard-fig{aspect-ratio:16/10;position:relative;overflow:hidden}
+.pcard-fig svg{width:100%;height:100%;display:block}
+.pcard-tag{position:absolute;inset-block-start:.8rem;inset-inline-start:.8rem;background:rgba(27,67,50,.92);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.05em;padding:.3rem .6rem;border-radius:7px;text-transform:uppercase}
+.pcard-body{padding:1.2rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.pcard-body h3{font-size:1.12rem}
+.pcard-grade{font-size:.86rem;color:var(--fg-muted)}
+.pcard-origin{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:600;color:var(--accent-ink)}
+.pcard-actions{display:flex;gap:.6rem;margin-top:auto;padding-top:.8rem}
+.pcard-actions .btn{flex:1}
+
+/* spec drawer */
+.drawer-root{position:fixed;inset:0;z-index:70;visibility:hidden}
+.drawer-root[data-open="true"]{visibility:visible}
+.drawer-scrim{position:absolute;inset:0;background:rgba(10,20,15,.55);opacity:0;transition:opacity .3s}
+.drawer-root[data-open="true"] .drawer-scrim{opacity:1}
+.drawer{
+  position:absolute;inset-block:0;inset-inline-end:0;width:min(94vw,480px);
+  background:var(--bg);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .32s cubic-bezier(.33,1,.68,1);
+}
+html[dir="rtl"] .drawer{transform:translateX(-100%)}
+.drawer-root[data-open="true"] .drawer{transform:translateX(0)}
+.drawer-head{
+  padding:calc(env(safe-area-inset-top,0px) + 1.2rem) 1.5rem 1.1rem;
+  border-block-end:1px solid var(--line);display:flex;align-items:flex-start;gap:1rem;
+  padding-inline-end:max(1.5rem,env(safe-area-inset-right,0px));
+}
+.drawer-head h3{font-size:1.3rem}
+.drawer-head .pcard-grade{margin-top:.3rem}
+.drawer-close{margin-inline-start:auto;width:38px;height:38px;flex:none;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;color:var(--fg)}
+.drawer-body{overflow-y:auto;padding:1.3rem 1.5rem 1.5rem;flex:1}
+.spec-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.spec-table th,.spec-table td{text-align:start;padding:.62rem 0;border-block-end:1px solid var(--line);vertical-align:top}
+.spec-table th{color:var(--fg-faint);font-weight:500;width:46%}
+.spec-table td{font-weight:600}
+.spec-note{margin-top:1rem;font-size:.82rem;color:var(--fg-muted);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem}
+.drawer-foot{padding:1rem 1.5rem calc(env(safe-area-inset-bottom,0px) + 1.1rem);border-block-start:1px solid var(--line);display:flex;gap:.7rem}
+.drawer-foot .btn{flex:1}
+
+/* ---------- Process steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;counter-reset:step}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.1rem;box-shadow:var(--shadow)}
+.step .num{width:38px;height:38px;border-radius:10px;background:var(--brand);color:var(--brand-contrast);display:inline-flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:.8rem}
+.step .sico{width:22px;height:22px;color:var(--accent-ink);margin-bottom:.6rem}
+.step h3{font-size:1rem;margin-bottom:.35rem}
+.step p{font-size:.85rem;color:var(--fg-muted)}
+
+/* ---------- Quality ---------- */
+.q-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:start}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1.6rem}
+.flow-node{background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:.5rem .95rem;font-size:.85rem;font-weight:600;box-shadow:var(--shadow)}
+.flow-arrow{color:var(--accent);width:18px;height:18px;flex:none}
+.docs-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.7rem}
+.docs-list li{display:flex;align-items:flex-start;gap:.7rem;font-size:.95rem}
+.docs-list svg{width:20px;height:20px;color:var(--brand);flex:none;margin-top:2px}
+html[data-theme="dark"] .docs-list svg,html:not([data-theme="light"]) .docs-list svg{color:var(--accent)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .docs-list svg{color:var(--accent)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.6rem;box-shadow:var(--shadow)}
+.panel h3{margin-bottom:.8rem}
+.panel p{color:var(--fg-muted);font-size:.93rem}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.about-grid p{color:var(--fg-muted);margin-bottom:1rem;font-size:1.02rem}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)}
+.stat .big{font-size:1.6rem;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+html[data-theme="dark"] .stat .big,html:not([data-theme="light"]) .stat .big{color:var(--accent)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .stat .big{color:var(--accent)}}
+.stat .lbl{font-size:.8rem;color:var(--fg-muted);margin-top:.2rem}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:780px;margin-inline:auto}
+.acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:.7rem;overflow:hidden;box-shadow:var(--shadow)}
+.acc-btn{width:100%;text-align:start;font-family:inherit;font-size:1rem;font-weight:600;color:var(--fg);
+  background:transparent;border:0;cursor:pointer;padding:1.05rem 1.2rem;display:flex;align-items:center;gap:1rem}
+.acc-btn .pm{margin-inline-start:auto;width:22px;height:22px;flex:none;transition:transform .25s;color:var(--accent-ink)}
+.acc[data-open="true"] .acc-btn .pm{transform:rotate(45deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.acc-panel-inner{padding:0 1.2rem 1.15rem;color:var(--fg-muted);font-size:.95rem}
+
+/* ---------- RFQ form ---------- */
+.rfq-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:2.4rem;align-items:start}
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.7rem;box-shadow:var(--shadow)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.field{display:flex;flex-direction:column;gap:.35rem}
+.field.full{grid-column:1/-1}
+.field label{font-size:.82rem;font-weight:600;color:var(--fg)}
+.field label .req{color:#c0392b}
+html[data-theme="dark"] .field label .req,html:not([data-theme="light"]) .field label .req{color:#e88}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .field label .req{color:#e88}}
+.field input,.field select,.field textarea{
+  font-family:inherit;font-size:.92rem;color:var(--fg);background:var(--bg);
+  border:1.5px solid var(--line-strong);border-radius:10px;padding:.65rem .8rem;width:100%;
+  transition:border-color .15s,box-shadow .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,122,99,.2)}
+.field textarea{resize:vertical;min-height:90px}
+.field .hint{font-size:.74rem;color:var(--fg-faint)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#c0392b}
+.err{font-size:.74rem;color:#c0392b;display:none}
+html[data-theme="dark"] .err,html:not([data-theme="light"]) .err{color:#e88}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .err{color:#e88}}
+.field.invalid .err{display:block}
+.phone-row{display:grid;grid-template-columns:auto 1fr;gap:.5rem}
+.multi{display:flex;flex-wrap:wrap;gap:.5rem}
+.multi label{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;font-weight:500;cursor:pointer;
+  border:1.5px solid var(--line-strong);border-radius:999px;padding:.35rem .75rem;background:var(--bg)}
+.multi input{width:auto}
+.multi label:has(input:checked){background:var(--brand);color:var(--brand-contrast);border-color:var(--brand)}
+.consent{display:flex;align-items:flex-start;gap:.6rem;font-size:.82rem;color:var(--fg-muted)}
+.consent input{width:auto;margin-top:3px}
+.consent a{color:var(--accent-ink);text-decoration:underline;font-weight:600}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.5rem}
+.form-note{font-size:.78rem;color:var(--fg-faint);margin-top:.9rem}
+.form-success{display:none;text-align:center;padding:1.5rem 1rem}
+.form-success svg{width:54px;height:54px;color:var(--brand);margin-bottom:.8rem}
+html[data-theme="dark"] .form-success svg,html:not([data-theme="light"]) .form-success svg{color:var(--accent)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .form-success svg{color:var(--accent)}}
+.form-success h3{margin-bottom:.5rem}
+.form-success p{color:var(--fg-muted)}
+
+.contact-card{background:var(--brand);color:#eaf1ec;border-radius:var(--radius-lg);padding:1.7rem;box-shadow:var(--shadow-lg)}
+.contact-card h3{color:#fff;margin-bottom:1.2rem}
+.contact-item{display:flex;gap:.8rem;margin-bottom:1.1rem;align-items:flex-start}
+.contact-item svg{width:20px;height:20px;color:var(--gold);flex:none;margin-top:3px}
+.contact-item .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#a9c3b4}
+html[lang="ar"] .contact-item .lbl{letter-spacing:0}
+.contact-item .val{font-weight:600;color:#fff;font-size:.98rem}
+.contact-item a.val{text-decoration:none}
+.contact-item a.val:hover{color:var(--gold)}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#102319;color:#c3d2c8;padding-block:3rem 1.5rem;margin-top:0}
+:root[data-theme="dark"] .site-footer{background:#0a140f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site-footer{background:#0a140f}}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+.foot-brand .brand{color:#fff}
+.foot-brand p{font-size:.88rem;color:#93a99b;margin-top:.9rem;max-width:34ch}
+.foot-col h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:#7e9488;margin:0 0 .9rem;font-weight:700}
+html[lang="ar"] .foot-col h4{letter-spacing:0}
+.foot-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem}
+.foot-col a,.foot-col li{font-size:.88rem;color:#b6c6bb}
+.foot-col a:hover{color:var(--gold)}
+.foot-bottom{border-block-start:1px solid rgba(255,255,255,.1);padding-top:1.3rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;font-size:.8rem;color:#879c8e}
+.foot-lang{display:inline-flex;gap:.4rem}
+.foot-lang button{background:transparent;border:1px solid rgba(255,255,255,.18);color:#b6c6bb;border-radius:7px;padding:.25rem .6rem;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit}
+.foot-lang button[aria-pressed="true"]{background:var(--gold);color:#2a1a0b;border-color:var(--gold)}
+
+/* ---------- Floating WhatsApp ---------- */
+.wa-float{
+  position:fixed;z-index:50;inset-block-end:calc(env(safe-area-inset-bottom,0px) + 20px);
+  inset-inline-end:calc(env(safe-area-inset-right,0px) + 20px);
+  width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.6);
+  transition:transform .2s;
+}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:30px;height:30px}
+
+/* privacy modal */
+.modal-root{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-root[data-open="true"]{display:flex}
+.modal-scrim{position:absolute;inset:0;background:rgba(10,20,15,.6)}
+.modal{position:relative;background:var(--bg);border-radius:var(--radius-lg);max-width:620px;width:100%;max-height:85vh;overflow-y:auto;padding:1.8rem;box-shadow:var(--shadow-lg)}
+.modal h3{margin-bottom:1rem}
+.modal p{color:var(--fg-muted);font-size:.9rem;margin-bottom:.8rem}
+.modal .drawer-close{position:absolute;inset-block-start:1.2rem;inset-inline-end:1.2rem;margin:0}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:460px}
+  .market-grid{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .q-grid,.about-grid,.rfq-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .hamburger{display:inline-flex;align-items:center;justify-content:center}
+  .market-grid{grid-template-columns:1fr}
+  .prod-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .nav-tools .lang-switch{display:none}
+}
+</style>
+
+<!-- ============ PAGE SHELL (content injected by JS i18n/render) ============ -->
+<header class="site-header">
+  <nav class="nav wrap">
+    <a href="#home" class="brand" data-nav-home>
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#1B4332"/>
+        <path d="M24 10c6 4 9 9 9 15 0 5-3.8 9-9 11-5.2-2-9-6-9-11 0-6 3-11 9-15Z" fill="#D4A373"/>
+        <path d="M24 13v23M24 20c-2.4-1.6-4.8-2-7-1.6M24 20c2.4-1.6 4.8-2 7-1.6M24 27c-2.4-1.6-4.8-2-7-1.6M24 27c2.4-1.6 4.8-2 7-1.6" stroke="#1B4332" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span>MIRA AGRO<small data-i18n="brandTag">Gaziantep · Türkiye</small></span>
+    </a>
+    <div class="nav-links" id="navLinks" role="navigation"></div>
+    <div class="nav-tools">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+        <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+      </div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- mobile nav -->
+<div class="mnav" id="mnav" data-open="false">
+  <div class="mnav-scrim" data-close-mnav></div>
+  <div class="mnav-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="mnav-close" type="button" data-close-mnav aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="22" height="22" style="display:block;margin:auto"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="mnavLinks"></div>
+    <a href="#rfq" class="btn btn-primary" data-close-mnav style="margin-top:1rem" data-i18n="ctaQuote">Request a Quote</a>
+  </div>
+</div>
+
+<main id="home">
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="hero-grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.04 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="hero-kicker"><span class="dot"></span><span data-i18n="heroKicker"></span></span>
+        <h1 data-i18n-html="heroTitle"></h1>
+        <p class="hero-sub" data-i18n="heroSub"></p>
+        <div class="hero-cta">
+          <a href="#rfq" class="btn btn-accent" data-i18n="heroCta1"></a>
+          <a href="#products" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" data-i18n="heroCta2"></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <!-- stylised commodity illustration -->
+        <svg viewBox="0 0 420 360" role="img">
+          <defs>
+            <linearGradient id="jar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D98B"/><stop offset="1" stop-color="#E3A94B"/></linearGradient>
+            <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFE7D7"/><stop offset="1" stop-color="#D9CBB2"/></linearGradient>
+          </defs>
+          <ellipse cx="210" cy="330" rx="180" ry="22" fill="rgba(0,0,0,.25)"/>
+          <!-- oil bottle -->
+          <g transform="translate(40,70)">
+            <rect x="24" y="40" width="70" height="200" rx="16" fill="url(#jar)"/>
+            <rect x="24" y="120" width="70" height="120" rx="16" fill="#D98E34" opacity=".85"/>
+            <rect x="44" y="8" width="30" height="40" rx="6" fill="#B9801F"/>
+            <rect x="30" y="150" width="58" height="60" rx="6" fill="#FBF4E2"/>
+            <circle cx="59" cy="172" r="12" fill="#1B4332"/><path d="M59 162c5 3 7 6 7 10s-3 7-7 8c-4-1-7-4-7-8s2-7 7-10Z" fill="#D4A373"/>
+          </g>
+          <!-- 25kg bag -->
+          <g transform="translate(150,110)">
+            <path d="M20 20c0-8 8-14 20-14h60c12 0 20 6 20 14v170c0 8-8 14-20 14H40c-12 0-20-6-20-14Z" fill="url(#bag)" stroke="#C7B89A" stroke-width="2"/>
+            <rect x="20" y="70" width="120" height="70" fill="#1B4332" opacity=".92"/>
+            <text x="80" y="100" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="sans-serif">MIRA</text>
+            <text x="80" y="124" text-anchor="middle" fill="#D4A373" font-size="15" font-weight="700" font-family="sans-serif">25 KG</text>
+            <path d="M40 6c8-4 52-4 60 0" stroke="#A8976F" stroke-width="3" fill="none"/>
+          </g>
+          <!-- chickpea / lentil scoops -->
+          <g transform="translate(250,250)">
+            <ellipse cx="60" cy="40" rx="78" ry="30" fill="#CBB184"/>
+            <ellipse cx="60" cy="34" rx="78" ry="30" fill="#E0C79A"/>
+            <g fill="#C9A košta">
+              <circle cx="30" cy="30" r="7" fill="#D8BE88"/><circle cx="50" cy="26" r="7" fill="#E7D2A2"/><circle cx="72" cy="30" r="7" fill="#D8BE88"/><circle cx="92" cy="27" r="7" fill="#E7D2A2"/><circle cx="40" cy="40" r="7" fill="#E7D2A2"/><circle cx="62" cy="40" r="7" fill="#D8BE88"/><circle cx="83" cy="40" r="7" fill="#E7D2A2"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <div class="trust">
+    <div class="wrap" id="trustStrip"></div>
+  </div>
+
+  <!-- MARKETS -->
+  <section class="section" id="markets">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="marketsEyebrow"></span>
+        <h2 data-i18n="marketsTitle"></h2>
+        <p data-i18n="marketsSub"></p>
+      </div>
+      <div class="market-grid" id="marketGrid"></div>
+      <p class="markets-note" data-i18n="marketsNote"></p>
+
+      <div class="routemap">
+        <svg viewBox="0 0 800 380" role="img" aria-labelledby="rmTitle">
+          <title id="rmTitle" data-i18n-attr="routeMapAlt">Trade route map from Gaziantep</title>
+          <defs>
+            <marker id="arrow" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0l6 3-6 3z" fill="#D4A373"/></marker>
+          </defs>
+          <rect width="800" height="380" fill="none"/>
+          <!-- abstract landmass -->
+          <path d="M80 120C160 80 300 70 420 100c120 30 240 20 300 70 40 34 20 120-60 150-120 44-360 44-520 10-120-26-180-120-160-210Z" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="2"/>
+          <!-- routes -->
+          <g stroke="#D4A373" stroke-width="3" fill="none" stroke-dasharray="7 6" marker-end="url(#arrow)">
+            <path d="M400 150 L300 210"/>
+            <path d="M400 150 L470 250"/>
+            <path d="M400 150 L620 250"/>
+            <path d="M400 150 L250 120"/>
+          </g>
+          <!-- hub -->
+          <circle cx="400" cy="150" r="13" fill="#1B4332"/><circle cx="400" cy="150" r="22" fill="none" stroke="#1B4332" stroke-width="2" opacity=".4"/>
+          <text x="400" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="var(--fg)" font-family="sans-serif">Gaziantep</text>
+          <!-- destinations -->
+          <g font-family="sans-serif" font-size="13" font-weight="700" fill="var(--fg)">
+            <circle cx="300" cy="210" r="7" fill="#D4A373"/><text x="300" y="234" text-anchor="middle" data-i18n="mSyria">Syria</text>
+            <circle cx="470" cy="250" r="7" fill="#D4A373"/><text x="470" y="274" text-anchor="middle" data-i18n="mIraq">Iraq</text>
+            <circle cx="620" cy="250" r="7" fill="#D4A373"/><text x="620" y="274" text-anchor="middle" data-i18n="mUae">UAE / Dubai</text>
+            <circle cx="250" cy="120" r="7" fill="#D4A373"/><text x="250" y="110" text-anchor="middle" data-i18n="mTurkey">Türkiye</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section band" id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="prodEyebrow"></span>
+        <h2 data-i18n="prodTitle"></h2>
+        <p data-i18n="prodSub"></p>
+      </div>
+      <div class="filter-tabs" id="filterTabs" role="group" aria-label="Product filter"></div>
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="procEyebrow"></span>
+        <h2 data-i18n="procTitle"></h2>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section class="section band" id="quality">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="qEyebrow"></span>
+        <h2 data-i18n="qTitle"></h2>
+      </div>
+      <div class="q-grid">
+        <div>
+          <div class="flow" id="qFlow"></div>
+          <div class="panel" style="margin-bottom:1.3rem">
+            <h3 data-i18n="qOilTitle"></h3>
+            <p data-i18n="qOilText"></p>
+          </div>
+          <div class="panel">
+            <h3 data-i18n="qSampleTitle"></h3>
+            <p data-i18n="qSampleText"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 data-i18n="qDocsTitle"></h3>
+          <ul class="docs-list" id="docsList" style="margin-top:1rem"></ul>
+          <p style="margin-top:1rem;font-size:.84rem;color:var(--fg-muted)" data-i18n="qDocsNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <span class="eyebrow" data-i18n="aboutEyebrow"></span>
+          <h2 data-i18n="aboutTitle" style="margin-bottom:1.2rem"></h2>
+          <div id="aboutBody"></div>
+        </div>
+        <div class="about-stats" id="aboutStats"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section band" id="faq">
+    <div class="wrap">
+      <div class="section-head" style="margin-inline:auto;text-align:center">
+        <span class="eyebrow" data-i18n="faqEyebrow"></span>
+        <h2 data-i18n="faqTitle"></h2>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- RFQ + CONTACT -->
+  <section class="section" id="rfq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="rfqEyebrow"></span>
+        <h2 data-i18n="rfqTitle"></h2>
+        <p data-i18n="rfqSub"></p>
+      </div>
+      <div class="rfq-grid">
+        <div class="form-card">
+          <form id="rfqForm" novalidate>
+            <div class="form-success" id="rfqSuccess" role="status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <h3 data-i18n="rfqOkTitle"></h3>
+              <p data-i18n="rfqOkText"></p>
+            </div>
+            <div id="rfqFields">
+              <div class="form-row">
+                <div class="field"><label for="f_company"><span data-i18n="fCompany"></span> <span class="req">*</span></label><input id="f_company" name="company" required><span class="err" data-i18n="vRequired"></span></div>
+                <div class="field"><label for="f_contact"><span data-i18n="fContact"></span> <span class="req">*</span></label><input id="f_contact" name="contact" required><span class="err" data-i18n="vRequired"></span></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="f_country"><span data-i18n="fCountry"></span> <span class="req">*</span></label><input id="f_country" name="country" required><span class="err" data-i18n="vRequired"></span></div>
+                <div class="field"><label for="f_email"><span data-i18n="fEmail"></span> <span class="req">*</span></label><input id="f_email" name="email" type="email" required class="ltr" style="text-align:start"><span class="err" data-i18n="vEmail"></span></div>
+              </div>
+              <div class="field full" style="margin-bottom:1rem"><label for="f_phone"><span data-i18n="fPhone"></span> <span class="req">*</span></label>
+                <div class="phone-row">
+                  <select id="f_cc" name="cc" class="ltr" aria-label="Country code"></select>
+                  <input id="f_phone" name="phone" type="tel" required class="ltr" style="text-align:start">
+                </div><span class="err" data-i18n="vRequired"></span>
+              </div>
+              <div class="field full" style="margin-bottom:1rem"><label><span data-i18n="fProducts"></span> <span class="req">*</span></label>
+                <div class="multi" id="f_products"></div><span class="err" data-i18n="vProduct"></span>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="f_grade"><span data-i18n="fGrade"></span></label><input id="f_grade" name="grade"></div>
+                <div class="field"><label for="f_qty"><span data-i18n="fQty"></span> <span class="req">*</span></label><input id="f_qty" name="qty" required><span class="err" data-i18n="vRequired"></span></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="f_pack"><span data-i18n="fPack"></span></label>
+                  <select id="f_pack" name="pack"></select></div>
+                <div class="field"><label for="f_dest"><span data-i18n="fDest"></span> <span class="req">*</span></label>
+                  <select id="f_dest" name="dest" required></select><span class="err" data-i18n="vRequired"></span></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="f_incoterm"><span data-i18n="fIncoterm"></span></label>
+                  <select id="f_incoterm" name="incoterm" class="ltr"></select></div>
+                <div class="field"><label for="f_date"><span data-i18n="fDate"></span></label><input id="f_date" name="date" type="date" class="ltr"></div>
+              </div>
+              <div class="field full" style="margin-bottom:1rem"><label for="f_msg"><span data-i18n="fMessage"></span></label><textarea id="f_msg" name="message"></textarea></div>
+              <!-- honeypot -->
+              <div class="hp" aria-hidden="true"><label>Company website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+              <div class="field full consent"><input id="f_consent" type="checkbox" required><label for="f_consent" style="font-weight:500"><span data-i18n="fConsent"></span> <a href="#" data-open-privacy data-i18n="privacyLink"></a><span class="req"> *</span></label></div>
+              <span class="err" id="consentErr" style="margin-top:-.4rem" data-i18n="vConsent"></span>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" data-i18n="rfqSubmit"></button>
+                <button type="button" class="btn btn-accent" id="rfqWhatsapp">
+                  <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.6.3.1.5.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.2.1.6-.1 1Z"/></svg>
+                  <span data-i18n="rfqWhatsapp"></span>
+                </button>
+              </div>
+              <p class="form-note" data-i18n="rfqFormNote"></p>
+            </div>
+          </form>
+        </div>
+        <aside class="contact-card">
+          <h3 data-i18n="contactTitle"></h3>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            <div><div class="lbl" data-i18n="cPhone"></div><a class="val ltr" href="tel:+905451332859">+90 545 133 28 59</a></div>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="m3 6 9 7 9-7"/></svg>
+            <div><div class="lbl" data-i18n="cEmail"></div><span class="val ltr">[info@yourdomain.com]</span></div>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><div class="lbl" data-i18n="cAddress"></div><span class="val" data-i18n="cAddressVal"></span></div>
+          </div>
+          <div class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div><div class="lbl" data-i18n="cHours"></div><span class="val" data-i18n="cHoursVal"></span></div>
+          </div>
+          <a href="https://wa.me/905451332859" target="_blank" rel="noopener" class="btn btn-accent" style="width:100%;margin-top:.6rem" id="contactWa">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.6.3.1.5.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.2.1.6-.1 1Z"/></svg>
+            <span data-i18n="contactWaBtn"></span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#home" class="brand" style="color:#fff">
+          <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#D4A373"/><path d="M24 10c6 4 9 9 9 15 0 5-3.8 9-9 11-5.2-2-9-6-9-11 0-6 3-11 9-15Z" fill="#1B4332"/><path d="M24 13v23M24 20c-2.4-1.6-4.8-2-7-1.6M24 20c2.4-1.6 4.8-2 7-1.6" stroke="#D4A373" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span>MIRA AGRO</span>
+        </a>
+        <p data-i18n="footBlurb"></p>
+      </div>
+      <div class="foot-col"><h4 data-i18n="footNav"></h4><ul id="footNav"></ul></div>
+      <div class="foot-col"><h4 data-i18n="footProducts"></h4><ul id="footProducts"></ul></div>
+      <div class="foot-col"><h4 data-i18n="footMarkets"></h4><ul id="footMarkets"></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <div>© <span id="year"></span> MIRA AGRO. <span data-i18n="footRights"></span> · <a href="#" data-open-privacy data-i18n="privacyLink"></a></div>
+      <div class="foot-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="tr" aria-pressed="false">TR</button>
+        <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- spec drawer -->
+<div class="drawer-root" id="drawerRoot" data-open="false">
+  <div class="drawer-scrim" data-close-drawer></div>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerName">
+    <div class="drawer-head">
+      <div>
+        <h3 id="drawerName"></h3>
+        <div class="pcard-grade" id="drawerGrade"></div>
+      </div>
+      <button class="drawer-close" type="button" data-close-drawer aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="20" height="20" style="display:block;margin:auto"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body"><table class="spec-table"><tbody id="drawerSpecs"></tbody></table><div class="spec-note" id="drawerNote"></div></div>
+    <div class="drawer-foot">
+      <button type="button" class="btn btn-primary" id="drawerQuote" data-i18n="drawerQuote"></button>
+      <a class="btn btn-accent" id="drawerWa" target="_blank" rel="noopener" data-i18n="drawerWa"></a>
+    </div>
+  </div>
+</div>
+
+<!-- privacy modal -->
+<div class="modal-root" id="privacyModal" data-open="false">
+  <div class="modal-scrim" data-close-privacy></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <button class="drawer-close" type="button" data-close-privacy aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="20" height="20" style="display:block;margin:auto"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 id="privacyTitle" data-i18n="privacyTitle"></h3>
+    <div id="privacyBody"></div>
+  </div>
+</div>
+
+<!-- floating whatsapp -->
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.4 2.6 1.6.3.1.5.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3.1.2.1.6-.1 1Z"/></svg>
+</a>
+
+<script>
+/* ============================================================
+   MIRA AGRO — i18n store, data, rendering & interactions
+   All translatable strings live in I18N; no hard-coded UI text.
+   ============================================================ */
+"use strict";
+const WA_NUMBER = "905451332859";
+
+/* ---------- Navigation ---------- */
+const NAV = [
+  {id:"home",     key:"navHome"},
+  {id:"products", key:"navProducts"},
+  {id:"markets",  key:"navExport"},
+  {id:"quality",  key:"navQuality"},
+  {id:"about",    key:"navAbout"},
+  {id:"rfq",      key:"navContact"}
+];
+
+/* ---------- Product data (specs reused across languages) ---------- */
+const PRODUCTS = [
+  {id:"chickpeas", cat:"chickpeas", flag:"🇹🇷", fig:"chickpea",
+   specKind:"pulse",
+   origin:"[Russia / Türkiye – confirm]",
+   calibers:"[6+ mm / 7 mm / 8 mm – confirm]"},
+  {id:"redsplit",  cat:"lentils", flag:"🇹🇷", fig:"redlentil", specKind:"pulse",
+   origin:"[confirm]", calibers:"Football / Crimson"},
+  {id:"redwhole",  cat:"lentils", flag:"🇹🇷", fig:"redlentil", specKind:"pulse",
+   origin:"[confirm]", calibers:"[confirm]"},
+  {id:"green",     cat:"lentils", flag:"🇹🇷", fig:"greenlentil", specKind:"pulse",
+   origin:"[confirm]", calibers:"[Large / Medium]"},
+  {id:"oil",       cat:"oil", flag:"🇹🇷", fig:"oil", specKind:"oil",
+   origin:"[confirm]", calibers:"[refined / deodorized / winterized]"}
+];
+
+const COUNTRY_CODES = ["+90","+963","+964","+971","+966","+965","+974","+973","+968","+961","+962","+20","+49","+44","+1"];
+const INCOTERMS = ["EXW","FCA","DAP","CIF"];
+
+/* ---------- Translations ---------- */
+const I18N = {
+  en:{
+    _name:"English", dir:"ltr",
+    brandTag:"Gaziantep · Türkiye",
+    navHome:"Home", navProducts:"Products", navExport:"Export & Logistics", navQuality:"Quality", navAbout:"About Us", navContact:"Contact",
+    ctaQuote:"Request a Quote",
+    heroKicker:"Food commodities trading · est. Gaziantep",
+    heroTitle:'Chickpeas, Lentils & Sunflower Oil — <em>Wholesale Supply</em> Across the Middle East.',
+    heroSub:"Reliable bulk supply from Gaziantep, Türkiye to Syria, Iraq and the UAE — by truck and container.",
+    heroCta1:"Request Wholesale Quote", heroCta2:"View Product Catalog",
+    trust:["Based in Gaziantep, Türkiye","Land freight via Turkish border gates","Export packaging","EXW / FCA / DAP / CIF"],
+    marketsEyebrow:"Export markets & trade corridors",
+    marketsTitle:"From one hub to the region's wholesale buyers",
+    marketsSub:"Gaziantep sits on the trade gateway between Türkiye and the Middle East — short land routes to the Levant and Iraq, and container access through Mersin port.",
+    marketsNote:"Other destinations available on request.",
+    marketsCards:[
+      {name:"Syria", flag:"🇸🇾", route:"Land freight (TIR) via Turkish–Syrian border crossings", mode:"Truck (TIR)", transit:"[DAYS]", incoterms:["EXW","FCA","DAP"]},
+      {name:"Iraq", flag:"🇮🇶", route:"Land freight (TIR) via Habur border gate", mode:"Truck (TIR)", transit:"[DAYS]", incoterms:["EXW","FCA","DAP"]},
+      {name:"UAE / Dubai", flag:"🇦🇪", route:"Container shipping via Mersin port", mode:"Sea container", transit:"[DAYS]", incoterms:["FCA","CIF"]},
+      {name:"Türkiye", flag:"🇹🇷", route:"Domestic wholesale distribution", mode:"Truck", transit:"[DAYS]", incoterms:["EXW","FCA"]}
+    ],
+    labelRoute:"Route", labelMode:"Transport", labelTransit:"Transit time", labelIncoterms:"Incoterms",
+    routeMapAlt:"Stylised trade route map with Gaziantep as the hub, serving Syria, Iraq, the UAE and Türkiye.",
+    mSyria:"Syria", mIraq:"Iraq", mUae:"UAE / Dubai", mTurkey:"Türkiye",
+    prodEyebrow:"Product catalog",
+    prodTitle:"Grade-controlled pulses and refined oil",
+    prodSub:"Standard packaging in 25 kg PP bags; 50 kg bags, 1,000 kg big bags and private label available on request. One truck ≈ 22.5 t.",
+    filters:{all:"All", chickpeas:"Chickpeas", lentils:"Lentils", oil:"Sunflower Oil"},
+    products:{
+      chickpeas:{name:"Kabuli Chickpeas", grade:"First grade · calibers [6+ / 7 / 8 mm – confirm]", tag:"Chickpeas"},
+      redsplit:{name:"Red Split Lentils", grade:"Football / Crimson type", tag:"Lentils"},
+      redwhole:{name:"Red Whole Lentils", grade:"Whole, unhulled", tag:"Lentils"},
+      green:{name:"Green Lentils", grade:"Large / Medium", tag:"Lentils"},
+      oil:{name:"Refined Sunflower Oil", grade:"Refined · deodorized · winterized", tag:"Sunflower Oil"}
+    },
+    viewSpecs:"View Specs", requestQuote:"Request Quote", originLabel:"Origin",
+    specPulse:{
+      Origin:"Origin", Caliber:"Caliber / size", Crop:"Crop year", Moisture:"Moisture % (max)", Purity:"Purity % (min)",
+      Foreign:"Foreign matter % (max)", Broken:"Broken / split % (max)", Packaging:"Packaging", Truck:"Truck load", MOQ:"MOQ", Incoterms:"Incoterms"
+    },
+    specPulseVals:{
+      Crop:"[CROP YEAR]", Moisture:"[MAX %]", Purity:"[MIN %]", Foreign:"[MAX %]", Broken:"[MAX %]",
+      Packaging:"25 kg PP bags (standard); 50 kg, 1,000 kg big bags & private label on request",
+      Truck:"approx. 900 bags × 25 kg ≈ 22.5 t", MOQ:"[1 truck]", Incoterms:"EXW / FCA / DAP / CIF"
+    },
+    specOil:{
+      Type:"Type", Origin:"Origin", FFA:"Free fatty acids % (max)", Peroxide:"Peroxide value (max meq/kg)",
+      MoistureV:"Moisture & volatile matter % (max)", Packaging:"Packaging", Pallet:"Cartons / pallet & truck load",
+      Shelf:"Shelf life", MOQ:"MOQ", Incoterms:"Incoterms"
+    },
+    specOilVals:{
+      Type:"Refined, deodorized, winterized", FFA:"[MAX %]", Peroxide:"[MAX meq/kg]", MoistureV:"[MAX %]",
+      Packaging:"1 L / 2 L / 5 L PET bottles, 18 L tins, [flexitank / bulk on request], private label on request",
+      Pallet:"[PLACEHOLDER]", Shelf:"[MONTHS]", MOQ:"[1 truck]", Incoterms:"EXW / FCA / DAP / CIF"
+    },
+    specNote:"Values in square brackets are placeholders to be confirmed per contract and crop.",
+    drawerQuote:"Request Quote for this product", drawerWa:"WhatsApp",
+    procEyebrow:"How we work", procTitle:"A clear path from inquiry to delivery",
+    steps:[
+      {t:"Inquiry", d:"Send your products, quantity and destination."},
+      {t:"Quote within [24 hours]", d:"Priced offer with specs and Incoterms."},
+      {t:"Sample / spec confirmation", d:"Confirm quality against your requirements."},
+      {t:"Contract & payment terms [placeholder]", d:"Agreed terms before loading."},
+      {t:"Loading & delivery", d:"Dispatched with full shipping documentation."}
+    ],
+    qEyebrow:"Quality & documentation", qTitle:"Controlled process, documented shipments",
+    qFlow:["Sourcing","Cleaning","Calibration & grading","Bagging","Pre-shipment inspection"],
+    qOilTitle:"Sunflower oil", qOilText:"Sourced from approved refineries [placeholder]. A batch analysis report is supplied with every shipment.",
+    qSampleTitle:"Samples", qSampleText:"Representative samples available on request before contracting.",
+    qDocsTitle:"Documents supplied per shipment",
+    qDocs:["Phytosanitary Certificate (pulses)","Certificate of Origin","Commercial Invoice","Packing List","Analysis report"],
+    qDocsNote:"Third-party inspection (e.g. SGS) available on request at buyer's cost.",
+    aboutEyebrow:"About Mira Agro", aboutTitle:"A regional supplier built on the Gaziantep trade gateway",
+    about:[
+      "Mira Agro is a food commodities trading company headquartered in Gaziantep, Türkiye — strategically positioned near the Syrian and Iraqi border gates that connect Türkiye to the Middle East.",
+      "We source chickpeas, lentils and refined sunflower oil through an established supplier network, grade and pack to export standard, and move volume by truck across land borders and by container through Mersin port.",
+      "Our focus is straightforward: consistent quality, on-time cross-border delivery, and transparent documentation on every shipment."
+    ],
+    stats:[
+      {big:"3", lbl:"Core product lines"},
+      {big:"4", lbl:"Active markets"},
+      {big:"[STORAGE CAPACITY]", lbl:"Storage capacity (tons)"},
+      {big:"22.5 t", lbl:"Per truck load"}
+    ],
+    faqEyebrow:"FAQ", faqTitle:"Questions wholesale buyers ask",
+    faq:[
+      {q:"What is your minimum order quantity (MOQ)?", a:"MOQ is typically one full truck ([1 truck] ≈ 22.5 t). Container and mixed loads can be discussed on request."},
+      {q:"What are your payment terms?", a:"[PAYMENT TERMS – PLACEHOLDER]. Terms are confirmed per contract before loading."},
+      {q:"How long is transit to my market?", a:"Transit time depends on destination and border conditions — see the Export Markets section. Indicative times are marked [DAYS] pending confirmation."},
+      {q:"Do you offer private label?", a:"Yes. Private label packaging is available on request for both pulses and sunflower oil."},
+      {q:"Can I request a sample?", a:"Yes. Representative samples are available on request before contracting."},
+      {q:"Which documents do you provide?", a:"Phytosanitary Certificate (pulses), Certificate of Origin, Commercial Invoice, Packing List and an analysis report. Third-party inspection (e.g. SGS) is available at buyer's cost."},
+      {q:"What packaging options are available?", a:"25 kg PP bags are standard; 50 kg bags, 1,000 kg big bags and private label are available on request. Sunflower oil ships in 1/2/5 L PET bottles, 18 L tins or [flexitank / bulk]."}
+    ],
+    rfqEyebrow:"Request for quote", rfqTitle:"Tell us what you need",
+    rfqSub:"Share your requirement and we'll respond with a priced offer within [24 hours]. Required fields are marked *.",
+    fCompany:"Company name", fContact:"Contact person", fCountry:"Country", fEmail:"Email",
+    fPhone:"Phone / WhatsApp", fProducts:"Products", fGrade:"Caliber / grade or packaging size",
+    fQty:"Estimated quantity (tons or trucks)", fPack:"Packaging type", fDest:"Destination",
+    fIncoterm:"Preferred Incoterm", fDate:"Target delivery date", fMessage:"Message",
+    packOptions:["25 kg PP bag","50 kg PP bag","1,000 kg big bag","1 L PET","5 L PET","18 L tin","Private label","Other / on request"],
+    destOptions:["Syria","Iraq","UAE","Türkiye","Other"],
+    selectPlaceholder:"Select…",
+    fConsent:"I agree to the processing of my data under the",
+    privacyLink:"Privacy Notice (KVKK)",
+    rfqSubmit:"Send request", rfqWhatsapp:"Send via WhatsApp",
+    rfqFormNote:"Submissions are sent to [FORM ENDPOINT – e.g. Formspree or email]. We never share your details with third parties.",
+    rfqOkTitle:"Thank you — request received", rfqOkText:"We've received your request and will respond with a priced offer within [24 hours].",
+    vRequired:"This field is required", vEmail:"Enter a valid email address", vProduct:"Select at least one product", vConsent:"Please accept the Privacy Notice to continue",
+    contactTitle:"Talk to our trade desk", cPhone:"Phone / WhatsApp", cEmail:"Email", cAddress:"Address", cHours:"Business hours",
+    cAddressVal:"[Office address], Gaziantep, Türkiye", cHoursVal:"[Mon–Sat 09:00–18:00] (GMT+3)",
+    contactWaBtn:"Chat on WhatsApp",
+    waGreeting:"Hello Mira Agro, I would like a wholesale quote.",
+    waProductPrefix:"Hello Mira Agro, I'm interested in",
+    footBlurb:"Wholesale supply of Kabuli chickpeas, lentils and refined sunflower oil from Gaziantep, Türkiye to the Middle East.",
+    footNav:"Company", footProducts:"Products", footMarkets:"Markets", footRights:"All rights reserved.",
+    privacyTitle:"Privacy Notice (KVKK)",
+    privacyBody:[
+      "This notice explains, in summary, how Mira Agro processes personal data submitted through this website under Türkiye's Law on the Protection of Personal Data (KVKK, Law No. 6698).",
+      "[Data controller: MIRA AGRO — legal entity details to be confirmed.] Data you submit through the quote form (name, company, contact details, requirement) is used solely to respond to your inquiry and is not sold or shared with third parties for marketing.",
+      "[Retention period, legal basis, and your rights of access, correction and erasure to be detailed here before launch. Contact: [info@yourdomain.com].]"
+    ]
+  },
+
+  tr:{
+    _name:"Türkçe", dir:"ltr",
+    brandTag:"Gaziantep · Türkiye",
+    navHome:"Ana Sayfa", navProducts:"Ürünler", navExport:"İhracat & Lojistik", navQuality:"Kalite", navAbout:"Hakkımızda", navContact:"İletişim",
+    ctaQuote:"Teklif İsteyin",
+    heroKicker:"Gıda emtia ticareti · Gaziantep",
+    heroTitle:'Nohut, Mercimek ve Ayçiçek Yağı — Orta Doğu\'ya <em>Toptan Tedarik</em>.',
+    heroSub:"Gaziantep'ten Suriye, Irak ve BAE'ye güvenilir toptan tedarik — kara yolu ve konteyner ile.",
+    heroCta1:"Toptan Teklif Alın", heroCta2:"Ürün Kataloğunu Görün",
+    trust:["Merkez: Gaziantep, Türkiye","Türkiye sınır kapılarından kara nakliyesi","İhracat ambalajı","EXW / FCA / DAP / CIF"],
+    marketsEyebrow:"İhracat pazarları & ticaret koridorları",
+    marketsTitle:"Tek merkezden bölgenin toptancılarına",
+    marketsSub:"Gaziantep, Türkiye ile Orta Doğu arasındaki ticaret kapısında yer alır — Levant ve Irak'a kısa kara yolları, Mersin limanı üzerinden konteyner erişimi.",
+    marketsNote:"Diğer destinasyonlar talep üzerine.",
+    marketsCards:[
+      {name:"Suriye", flag:"🇸🇾", route:"Türkiye–Suriye sınır kapılarından kara nakliyesi (TIR)", mode:"Kamyon (TIR)", transit:"[GÜN]", incoterms:["EXW","FCA","DAP"]},
+      {name:"Irak", flag:"🇮🇶", route:"Habur sınır kapısından kara nakliyesi (TIR)", mode:"Kamyon (TIR)", transit:"[GÜN]", incoterms:["EXW","FCA","DAP"]},
+      {name:"BAE / Dubai", flag:"🇦🇪", route:"Mersin limanı üzerinden konteyner taşımacılığı", mode:"Deniz konteyneri", transit:"[GÜN]", incoterms:["FCA","CIF"]},
+      {name:"Türkiye", flag:"🇹🇷", route:"Yurt içi toptan dağıtım", mode:"Kamyon", transit:"[GÜN]", incoterms:["EXW","FCA"]}
+    ],
+    labelRoute:"Güzergâh", labelMode:"Taşıma", labelTransit:"Transit süresi", labelIncoterms:"Incoterms",
+    routeMapAlt:"Gaziantep merkezli, Suriye, Irak, BAE ve Türkiye'ye hizmet veren stilize ticaret güzergâh haritası.",
+    mSyria:"Suriye", mIraq:"Irak", mUae:"BAE / Dubai", mTurkey:"Türkiye",
+    prodEyebrow:"Ürün kataloğu",
+    prodTitle:"Kalibre kontrollü bakliyat ve rafine yağ",
+    prodSub:"Standart ambalaj 25 kg PP çuval; 50 kg çuval, 1.000 kg big bag ve özel etiket talep üzerine. Bir kamyon ≈ 22,5 t.",
+    filters:{all:"Tümü", chickpeas:"Nohut", lentils:"Mercimek", oil:"Ayçiçek Yağı"},
+    products:{
+      chickpeas:{name:"Kabuli Nohut", grade:"Birinci sınıf · kalibre [6+ / 7 / 8 mm – teyit]", tag:"Nohut"},
+      redsplit:{name:"Kırmızı Kırık Mercimek", grade:"Football / Crimson tipi", tag:"Mercimek"},
+      redwhole:{name:"Kırmızı Bütün Mercimek", grade:"Bütün, kabuklu", tag:"Mercimek"},
+      green:{name:"Yeşil Mercimek", grade:"İri / Orta", tag:"Mercimek"},
+      oil:{name:"Rafine Ayçiçek Yağı", grade:"Rafine · deodorize · vinterize", tag:"Ayçiçek Yağı"}
+    },
+    viewSpecs:"Teknik Özellikler", requestQuote:"Teklif İste", originLabel:"Menşe",
+    specPulse:{Origin:"Menşe", Caliber:"Kalibre / boyut", Crop:"Hasat yılı", Moisture:"Nem % (maks)", Purity:"Saflık % (min)",
+      Foreign:"Yabancı madde % (maks)", Broken:"Kırık / çatlak % (maks)", Packaging:"Ambalaj", Truck:"Kamyon yükü", MOQ:"Min. sipariş", Incoterms:"Incoterms"},
+    specPulseVals:{Crop:"[HASAT YILI]", Moisture:"[MAKS %]", Purity:"[MIN %]", Foreign:"[MAKS %]", Broken:"[MAKS %]",
+      Packaging:"25 kg PP çuval (standart); 50 kg, 1.000 kg big bag & özel etiket talep üzerine",
+      Truck:"yaklaşık 900 çuval × 25 kg ≈ 22,5 t", MOQ:"[1 kamyon]", Incoterms:"EXW / FCA / DAP / CIF"},
+    specOil:{Type:"Tip", Origin:"Menşe", FFA:"Serbest yağ asidi % (maks)", Peroxide:"Peroksit değeri (maks meq/kg)",
+      MoistureV:"Nem & uçucu madde % (maks)", Packaging:"Ambalaj", Pallet:"Palet başına koli & kamyon yükü",
+      Shelf:"Raf ömrü", MOQ:"Min. sipariş", Incoterms:"Incoterms"},
+    specOilVals:{Type:"Rafine, deodorize, vinterize", FFA:"[MAKS %]", Peroxide:"[MAKS meq/kg]", MoistureV:"[MAKS %]",
+      Packaging:"1 L / 2 L / 5 L PET şişe, 18 L teneke, [flexitank / dökme talep üzerine], özel etiket talep üzerine",
+      Pallet:"[YER TUTUCU]", Shelf:"[AY]", MOQ:"[1 kamyon]", Incoterms:"EXW / FCA / DAP / CIF"},
+    specNote:"Köşeli parantez içindeki değerler sözleşme ve hasata göre teyit edilecek yer tutuculardır.",
+    drawerQuote:"Bu ürün için teklif iste", drawerWa:"WhatsApp",
+    procEyebrow:"Nasıl çalışıyoruz", procTitle:"Talepten teslimata net bir süreç",
+    steps:[
+      {t:"Talep", d:"Ürünlerinizi, miktarı ve destinasyonu iletin."},
+      {t:"[24 saat] içinde teklif", d:"Özellikler ve Incoterms ile fiyatlı teklif."},
+      {t:"Numune / özellik onayı", d:"Kaliteyi gereksinimlerinize göre teyit edin."},
+      {t:"Sözleşme & ödeme koşulları [yer tutucu]", d:"Yüklemeden önce mutabık koşullar."},
+      {t:"Yükleme & teslimat", d:"Tam sevkiyat evrakıyla sevk."}
+    ],
+    qEyebrow:"Kalite & dokümantasyon", qTitle:"Kontrollü süreç, belgeli sevkiyatlar",
+    qFlow:["Tedarik","Temizleme","Kalibrasyon & sınıflandırma","Çuvallama","Sevkiyat öncesi kontrol"],
+    qOilTitle:"Ayçiçek yağı", qOilText:"Onaylı rafinerilerden [yer tutucu] tedarik edilir. Her sevkiyatla parti analiz raporu sunulur.",
+    qSampleTitle:"Numuneler", qSampleText:"Sözleşme öncesi temsili numuneler talep üzerine mevcuttur.",
+    qDocsTitle:"Sevkiyat başına sağlanan belgeler",
+    qDocs:["Bitki Sağlık Sertifikası (bakliyat)","Menşe Şahadetnamesi","Ticari Fatura","Çeki Listesi","Analiz raporu"],
+    qDocsNote:"Üçüncü taraf gözetim (ör. SGS) talep üzerine, alıcı masrafına mevcuttur.",
+    aboutEyebrow:"Mira Agro hakkında", aboutTitle:"Gaziantep ticaret kapısı üzerine kurulu bölgesel tedarikçi",
+    about:[
+      "Mira Agro, merkezi Gaziantep, Türkiye'de bulunan bir gıda emtia ticaret şirketidir — Türkiye'yi Orta Doğu'ya bağlayan Suriye ve Irak sınır kapılarına stratejik konumdadır.",
+      "Nohut, mercimek ve rafine ayçiçek yağını yerleşik bir tedarikçi ağından temin eder, ihracat standardında sınıflandırıp paketler; hacmi kara sınırlarından kamyonla ve Mersin limanı üzerinden konteynerle taşırız.",
+      "Odağımız nettir: tutarlı kalite, zamanında sınır ötesi teslimat ve her sevkiyatta şeffaf dokümantasyon."
+    ],
+    stats:[
+      {big:"3", lbl:"Ana ürün hattı"},
+      {big:"4", lbl:"Aktif pazar"},
+      {big:"[DEPOLAMA KAPASİTESİ]", lbl:"Depolama kapasitesi (ton)"},
+      {big:"22,5 t", lbl:"Kamyon başına yük"}
+    ],
+    faqEyebrow:"SSS", faqTitle:"Toptancıların sorduğu sorular",
+    faq:[
+      {q:"Minimum sipariş miktarınız (MOQ) nedir?", a:"MOQ genellikle bir dolu kamyondur ([1 kamyon] ≈ 22,5 t). Konteyner ve karışık yükler talep üzerine görüşülebilir."},
+      {q:"Ödeme koşullarınız nedir?", a:"[ÖDEME KOŞULLARI – YER TUTUCU]. Koşullar yüklemeden önce sözleşmeyle teyit edilir."},
+      {q:"Pazarıma transit süresi ne kadar?", a:"Transit süresi destinasyona ve sınır koşullarına bağlıdır — İhracat Pazarları bölümüne bakın. Gösterge süreler teyide tabi [GÜN] olarak işaretlidir."},
+      {q:"Özel etiket sunuyor musunuz?", a:"Evet. Hem bakliyat hem ayçiçek yağı için özel etiketli ambalaj talep üzerine mevcuttur."},
+      {q:"Numune talep edebilir miyim?", a:"Evet. Sözleşme öncesi temsili numuneler talep üzerine sunulur."},
+      {q:"Hangi belgeleri sağlıyorsunuz?", a:"Bitki Sağlık Sertifikası (bakliyat), Menşe Şahadetnamesi, Ticari Fatura, Çeki Listesi ve analiz raporu. Üçüncü taraf gözetim (ör. SGS) alıcı masrafına mevcuttur."},
+      {q:"Hangi ambalaj seçenekleri var?", a:"25 kg PP çuval standarttır; 50 kg çuval, 1.000 kg big bag ve özel etiket talep üzerine. Ayçiçek yağı 1/2/5 L PET şişe, 18 L teneke veya [flexitank / dökme] olarak sevk edilir."}
+    ],
+    rfqEyebrow:"Teklif talebi", rfqTitle:"İhtiyacınızı bize iletin",
+    rfqSub:"Gereksiniminizi paylaşın, [24 saat] içinde fiyatlı teklifle dönelim. Zorunlu alanlar * ile işaretlidir.",
+    fCompany:"Firma adı", fContact:"İlgili kişi", fCountry:"Ülke", fEmail:"E-posta",
+    fPhone:"Telefon / WhatsApp", fProducts:"Ürünler", fGrade:"Kalibre / sınıf veya ambalaj boyutu",
+    fQty:"Tahmini miktar (ton veya kamyon)", fPack:"Ambalaj tipi", fDest:"Destinasyon",
+    fIncoterm:"Tercih edilen Incoterm", fDate:"Hedef teslim tarihi", fMessage:"Mesaj",
+    packOptions:["25 kg PP çuval","50 kg PP çuval","1.000 kg big bag","1 L PET","5 L PET","18 L teneke","Özel etiket","Diğer / talep üzerine"],
+    destOptions:["Suriye","Irak","BAE","Türkiye","Diğer"],
+    selectPlaceholder:"Seçiniz…",
+    fConsent:"Verilerimin işlenmesini kabul ediyorum —",
+    privacyLink:"Gizlilik Bildirimi (KVKK)",
+    rfqSubmit:"Talebi gönder", rfqWhatsapp:"WhatsApp ile gönder",
+    rfqFormNote:"Talepler [FORM ENDPOINT – ör. Formspree veya e-posta] adresine gönderilir. Bilgilerinizi üçüncü taraflarla paylaşmayız.",
+    rfqOkTitle:"Teşekkürler — talebiniz alındı", rfqOkText:"Talebinizi aldık; [24 saat] içinde fiyatlı teklifle döneceğiz.",
+    vRequired:"Bu alan zorunludur", vEmail:"Geçerli bir e-posta girin", vProduct:"En az bir ürün seçin", vConsent:"Devam etmek için Gizlilik Bildirimi'ni kabul edin",
+    contactTitle:"Ticaret masamızla görüşün", cPhone:"Telefon / WhatsApp", cEmail:"E-posta", cAddress:"Adres", cHours:"Çalışma saatleri",
+    cAddressVal:"[Ofis adresi], Gaziantep, Türkiye", cHoursVal:"[Pzt–Cmt 09:00–18:00] (GMT+3)",
+    contactWaBtn:"WhatsApp'tan yazın",
+    waGreeting:"Merhaba Mira Agro, toptan teklif almak istiyorum.",
+    waProductPrefix:"Merhaba Mira Agro, şu ürünle ilgileniyorum:",
+    footBlurb:"Gaziantep, Türkiye'den Orta Doğu'ya Kabuli nohut, mercimek ve rafine ayçiçek yağı toptan tedariki.",
+    footNav:"Şirket", footProducts:"Ürünler", footMarkets:"Pazarlar", footRights:"Tüm hakları saklıdır.",
+    privacyTitle:"Gizlilik Bildirimi (KVKK)",
+    privacyBody:[
+      "Bu bildirim, bu web sitesi üzerinden gönderilen kişisel verilerin Mira Agro tarafından 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında nasıl işlendiğini özetler.",
+      "[Veri sorumlusu: MIRA AGRO — tüzel kişilik bilgileri teyit edilecek.] Teklif formu aracılığıyla gönderdiğiniz veriler (ad, firma, iletişim bilgileri, gereksinim) yalnızca talebinize yanıt vermek için kullanılır; pazarlama amacıyla üçüncü taraflarla satılmaz veya paylaşılmaz.",
+      "[Saklama süresi, hukuki dayanak ve erişim, düzeltme, silme haklarınız lansmandan önce burada ayrıntılandırılacaktır. İletişim: [info@yourdomain.com].]"
+    ]
+  },
+
+  ar:{
+    _name:"العربية", dir:"rtl",
+    brandTag:"غازي عنتاب · تركيا",
+    navHome:"الرئيسية", navProducts:"المنتجات", navExport:"التصدير والخدمات اللوجستية", navQuality:"الجودة", navAbout:"من نحن", navContact:"تواصل معنا",
+    ctaQuote:"اطلب عرض سعر",
+    heroKicker:"تجارة السلع الغذائية · غازي عنتاب",
+    heroTitle:'الحمص والعدس وزيت دوار الشمس — <em>توريد بالجملة</em> إلى الشرق الأوسط.',
+    heroSub:"توريد موثوق بالجملة من غازي عنتاب، تركيا إلى سوريا والعراق والإمارات — برًّا وبالحاويات.",
+    heroCta1:"اطلب عرض سعر بالجملة", heroCta2:"تصفّح كتالوج المنتجات",
+    trust:["المقر: غازي عنتاب، تركيا","شحن برّي عبر المعابر الحدودية التركية","تعبئة تصدير","EXW / FCA / DAP / CIF"],
+    marketsEyebrow:"أسواق التصدير وممرات التجارة",
+    marketsTitle:"من مركز واحد إلى مشتري الجملة في المنطقة",
+    marketsSub:"تقع غازي عنتاب على بوابة التجارة بين تركيا والشرق الأوسط — طرق برّية قصيرة إلى بلاد الشام والعراق، ووصول بالحاويات عبر ميناء مرسين.",
+    marketsNote:"وجهات أخرى متاحة عند الطلب.",
+    marketsCards:[
+      {name:"سوريا", flag:"🇸🇾", route:"شحن برّي (TIR) عبر المعابر الحدودية التركية–السورية", mode:"شاحنة (TIR)", transit:"[أيام]", incoterms:["EXW","FCA","DAP"]},
+      {name:"العراق", flag:"🇮🇶", route:"شحن برّي (TIR) عبر معبر الخابور", mode:"شاحنة (TIR)", transit:"[أيام]", incoterms:["EXW","FCA","DAP"]},
+      {name:"الإمارات / دبي", flag:"🇦🇪", route:"شحن بالحاويات عبر ميناء مرسين", mode:"حاوية بحرية", transit:"[أيام]", incoterms:["FCA","CIF"]},
+      {name:"تركيا", flag:"🇹🇷", route:"توزيع محلي بالجملة", mode:"شاحنة", transit:"[أيام]", incoterms:["EXW","FCA"]}
+    ],
+    labelRoute:"المسار", labelMode:"وسيلة النقل", labelTransit:"مدة النقل", labelIncoterms:"Incoterms",
+    routeMapAlt:"خريطة مسارات تجارية بأسلوب تصميمي، مركزها غازي عنتاب، تخدم سوريا والعراق والإمارات وتركيا.",
+    mSyria:"سوريا", mIraq:"العراق", mUae:"الإمارات / دبي", mTurkey:"تركيا",
+    prodEyebrow:"كتالوج المنتجات",
+    prodTitle:"بقوليات مُصنّفة حسب الحجم وزيت مكرّر",
+    prodSub:"التعبئة القياسية بأكياس بولي بروبيلين 25 كجم؛ أكياس 50 كجم وأكياس كبيرة 1,000 كجم والعلامة الخاصة عند الطلب. الشاحنة الواحدة ≈ 22.5 طن.",
+    filters:{all:"الكل", chickpeas:"الحمص", lentils:"العدس", oil:"زيت دوار الشمس"},
+    products:{
+      chickpeas:{name:"حمص كابولي", grade:"درجة أولى · أحجام [6+ / 7 / 8 مم – للتأكيد]", tag:"الحمص"},
+      redsplit:{name:"عدس أحمر مجروش", grade:"نوع Football / Crimson", tag:"العدس"},
+      redwhole:{name:"عدس أحمر كامل", grade:"كامل بقشره", tag:"العدس"},
+      green:{name:"عدس أخضر", grade:"كبير / متوسط", tag:"العدس"},
+      oil:{name:"زيت دوار الشمس المكرّر", grade:"مكرّر · منزوع الروائح · مُشتّى", tag:"زيت دوار الشمس"}
+    },
+    viewSpecs:"عرض المواصفات", requestQuote:"اطلب عرض سعر", originLabel:"المنشأ",
+    specPulse:{Origin:"المنشأ", Caliber:"الحجم / المقاس", Crop:"سنة المحصول", Moisture:"الرطوبة % (حد أقصى)", Purity:"النقاء % (حد أدنى)",
+      Foreign:"المواد الغريبة % (حد أقصى)", Broken:"المكسور / المجروش % (حد أقصى)", Packaging:"التعبئة", Truck:"حمولة الشاحنة", MOQ:"الحد الأدنى للطلب", Incoterms:"Incoterms"},
+    specPulseVals:{Crop:"[سنة المحصول]", Moisture:"[حد أقصى %]", Purity:"[حد أدنى %]", Foreign:"[حد أقصى %]", Broken:"[حد أقصى %]",
+      Packaging:"أكياس PP زنة 25 كجم (قياسي)؛ 50 كجم، أكياس كبيرة 1,000 كجم، وعلامة خاصة عند الطلب",
+      Truck:"نحو 900 كيس × 25 كجم ≈ 22.5 طن", MOQ:"[شاحنة واحدة]", Incoterms:"EXW / FCA / DAP / CIF"},
+    specOil:{Type:"النوع", Origin:"المنشأ", FFA:"الأحماض الدهنية الحرة % (حد أقصى)", Peroxide:"رقم البيروكسيد (حد أقصى meq/kg)",
+      MoistureV:"الرطوبة والمواد المتطايرة % (حد أقصى)", Packaging:"التعبئة", Pallet:"الكراتين لكل منصة وحمولة الشاحنة",
+      Shelf:"مدة الصلاحية", MOQ:"الحد الأدنى للطلب", Incoterms:"Incoterms"},
+    specOilVals:{Type:"مكرّر، منزوع الروائح، مُشتّى", FFA:"[حد أقصى %]", Peroxide:"[حد أقصى meq/kg]", MoistureV:"[حد أقصى %]",
+      Packaging:"زجاجات PET سعة 1 / 2 / 5 لتر، صفائح 18 لتر، [فلكسي تانك / سائب عند الطلب]، علامة خاصة عند الطلب",
+      Pallet:"[قيمة مؤقتة]", Shelf:"[أشهر]", MOQ:"[شاحنة واحدة]", Incoterms:"EXW / FCA / DAP / CIF"},
+    specNote:"القيم بين الأقواس المربعة قيم مؤقتة تُؤكَّد حسب العقد والمحصول.",
+    drawerQuote:"اطلب عرض سعر لهذا المنتج", drawerWa:"واتساب",
+    procEyebrow:"كيف نعمل", procTitle:"مسار واضح من الاستفسار إلى التسليم",
+    steps:[
+      {t:"الاستفسار", d:"أرسل منتجاتك والكمية والوجهة."},
+      {t:"عرض سعر خلال [24 ساعة]", d:"عرض مسعّر بالمواصفات وشروط Incoterms."},
+      {t:"تأكيد العينة / المواصفات", d:"تأكيد الجودة وفق متطلباتك."},
+      {t:"العقد وشروط الدفع [قيمة مؤقتة]", d:"شروط متفق عليها قبل التحميل."},
+      {t:"التحميل والتسليم", d:"الشحن مع كامل مستندات الشحن."}
+    ],
+    qEyebrow:"الجودة والمستندات", qTitle:"عملية مُحكمة وشحنات موثّقة",
+    qFlow:["التوريد","التنظيف","المعايرة والتصنيف","التعبئة بالأكياس","الفحص قبل الشحن"],
+    qOilTitle:"زيت دوار الشمس", qOilText:"يُورَّد من مصافٍ معتمدة [قيمة مؤقتة]. يُرفَق تقرير تحليل الدفعة مع كل شحنة.",
+    qSampleTitle:"العينات", qSampleText:"تتوفّر عينات تمثيلية عند الطلب قبل التعاقد.",
+    qDocsTitle:"المستندات المقدَّمة لكل شحنة",
+    qDocs:["شهادة صحة نباتية (للبقوليات)","شهادة منشأ","فاتورة تجارية","قائمة تعبئة","تقرير تحليل"],
+    qDocsNote:"فحص طرف ثالث (مثل SGS) متاح عند الطلب على نفقة المشتري.",
+    aboutEyebrow:"عن ميرا أغرو", aboutTitle:"مورّد إقليمي يرتكز على بوابة غازي عنتاب التجارية",
+    about:[
+      "ميرا أغرو شركة لتجارة السلع الغذائية يقع مقرها في غازي عنتاب، تركيا — في موقع استراتيجي قرب المعابر الحدودية السورية والعراقية التي تربط تركيا بالشرق الأوسط.",
+      "نُورّد الحمص والعدس وزيت دوار الشمس المكرّر عبر شبكة موردين راسخة، ونصنّفها ونعبّئها وفق معايير التصدير، وننقل الكميات برًّا عبر الحدود البرية وبالحاويات عبر ميناء مرسين.",
+      "تركيزنا واضح: جودة ثابتة، وتسليم عابر للحدود في موعده، ومستندات شفافة مع كل شحنة."
+    ],
+    stats:[
+      {big:"3", lbl:"خطوط منتجات أساسية"},
+      {big:"4", lbl:"أسواق نشطة"},
+      {big:"[سعة التخزين]", lbl:"سعة التخزين (طن)"},
+      {big:"22.5 طن", lbl:"حمولة الشاحنة الواحدة"}
+    ],
+    faqEyebrow:"الأسئلة الشائعة", faqTitle:"أسئلة يطرحها مشترو الجملة",
+    faq:[
+      {q:"ما الحد الأدنى لكمية الطلب (MOQ)؟", a:"الحد الأدنى عادةً شاحنة كاملة ([شاحنة واحدة] ≈ 22.5 طن). يمكن مناقشة الحاويات والحمولات المختلطة عند الطلب."},
+      {q:"ما هي شروط الدفع لديكم؟", a:"[شروط الدفع – قيمة مؤقتة]. تُؤكَّد الشروط بالعقد قبل التحميل."},
+      {q:"كم تستغرق مدة النقل إلى سوقي؟", a:"تعتمد مدة النقل على الوجهة وظروف الحدود — راجع قسم أسواق التصدير. الأوقات الاسترشادية موسومة بـ [أيام] بانتظار التأكيد."},
+      {q:"هل توفّرون العلامة الخاصة؟", a:"نعم. تتوفّر تعبئة بعلامة خاصة عند الطلب للبقوليات وزيت دوار الشمس."},
+      {q:"هل يمكنني طلب عينة؟", a:"نعم. تتوفّر عينات تمثيلية عند الطلب قبل التعاقد."},
+      {q:"ما المستندات التي تقدّمونها؟", a:"شهادة صحة نباتية (للبقوليات)، شهادة منشأ، فاتورة تجارية، قائمة تعبئة، وتقرير تحليل. فحص طرف ثالث (مثل SGS) متاح على نفقة المشتري."},
+      {q:"ما خيارات التعبئة المتاحة؟", a:"أكياس PP زنة 25 كجم قياسية؛ أكياس 50 كجم وأكياس كبيرة 1,000 كجم وعلامة خاصة عند الطلب. يُشحن زيت دوار الشمس في زجاجات PET سعة 1/2/5 لتر أو صفائح 18 لتر أو [فلكسي تانك / سائب]."}
+    ],
+    rfqEyebrow:"طلب عرض سعر", rfqTitle:"أخبرنا بما تحتاجه",
+    rfqSub:"شاركنا متطلبك وسنردّ بعرض مسعّر خلال [24 ساعة]. الحقول الإلزامية موسومة بـ *.",
+    fCompany:"اسم الشركة", fContact:"الشخص المسؤول", fCountry:"الدولة", fEmail:"البريد الإلكتروني",
+    fPhone:"الهاتف / واتساب", fProducts:"المنتجات", fGrade:"الحجم / الدرجة أو مقاس التعبئة",
+    fQty:"الكمية التقديرية (أطنان أو شاحنات)", fPack:"نوع التعبئة", fDest:"الوجهة",
+    fIncoterm:"شرط Incoterm المفضّل", fDate:"تاريخ التسليم المستهدف", fMessage:"رسالة",
+    packOptions:["كيس PP 25 كجم","كيس PP 50 كجم","كيس كبير 1,000 كجم","PET 1 لتر","PET 5 لتر","صفيحة 18 لتر","علامة خاصة","أخرى / عند الطلب"],
+    destOptions:["سوريا","العراق","الإمارات","تركيا","أخرى"],
+    selectPlaceholder:"اختر…",
+    fConsent:"أوافق على معالجة بياناتي بموجب",
+    privacyLink:"إشعار الخصوصية (KVKK)",
+    rfqSubmit:"إرسال الطلب", rfqWhatsapp:"إرسال عبر واتساب",
+    rfqFormNote:"تُرسَل الطلبات إلى [FORM ENDPOINT – مثل Formspree أو البريد]. لا نشارك بياناتك مع أي طرف ثالث.",
+    rfqOkTitle:"شكرًا — تم استلام طلبك", rfqOkText:"استلمنا طلبك وسنردّ بعرض مسعّر خلال [24 ساعة].",
+    vRequired:"هذا الحقل مطلوب", vEmail:"أدخل بريدًا إلكترونيًا صحيحًا", vProduct:"اختر منتجًا واحدًا على الأقل", vConsent:"يُرجى قبول إشعار الخصوصية للمتابعة",
+    contactTitle:"تواصل مع مكتب التجارة لدينا", cPhone:"الهاتف / واتساب", cEmail:"البريد الإلكتروني", cAddress:"العنوان", cHours:"ساعات العمل",
+    cAddressVal:"[عنوان المكتب]، غازي عنتاب، تركيا", cHoursVal:"[الإثنين–السبت 09:00–18:00] (GMT+3)",
+    contactWaBtn:"محادثة عبر واتساب",
+    waGreeting:"مرحبًا ميرا أغرو، أرغب في الحصول على عرض سعر بالجملة.",
+    waProductPrefix:"مرحبًا ميرا أغرو، أنا مهتم بـ:",
+    footBlurb:"توريد بالجملة لحمص كابولي والعدس وزيت دوار الشمس المكرّر من غازي عنتاب، تركيا إلى الشرق الأوسط.",
+    footNav:"الشركة", footProducts:"المنتجات", footMarkets:"الأسواق", footRights:"جميع الحقوق محفوظة.",
+    privacyTitle:"إشعار الخصوصية (KVKK)",
+    privacyBody:[
+      "يوضّح هذا الإشعار باختصار كيفية معالجة ميرا أغرو للبيانات الشخصية المُرسَلة عبر هذا الموقع بموجب قانون حماية البيانات الشخصية التركي (KVKK، القانون رقم 6698).",
+      "[مراقب البيانات: MIRA AGRO — تفاصيل الكيان القانوني للتأكيد.] تُستخدَم البيانات التي ترسلها عبر نموذج العرض (الاسم، الشركة، بيانات التواصل، المتطلب) للردّ على استفسارك فقط، ولا تُباع أو تُشارَك مع أطراف ثالثة لأغراض تسويقية.",
+      "[مدة الاحتفاظ والأساس القانوني وحقوقك في الوصول والتصحيح والمحو ستُفصَّل هنا قبل الإطلاق. للتواصل: [info@yourdomain.com].]"
+    ]
+  }
+};
+
+/* ---------- State ---------- */
+let LANG = "en";
+let activeFilter = "all";
+let currentDrawerProduct = null;
+
+/* ---------- Safe storage ---------- */
+function store(key,val){ try{ if(val===undefined) return localStorage.getItem(key); localStorage.setItem(key,val);}catch(e){ return null; } }
+
+/* ---------- WhatsApp link helper ---------- */
+function waLink(message){ return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(message); }
+
+/* ---------- Rendering ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+
+function t(){ return I18N[LANG]; }
+
+function applyStaticStrings(){
+  const d = t();
+  $$("[data-i18n]").forEach(el=>{ const k=el.getAttribute("data-i18n"); if(d[k]!=null) el.textContent=d[k]; });
+  $$("[data-i18n-html]").forEach(el=>{ const k=el.getAttribute("data-i18n-html"); if(d[k]!=null) el.innerHTML=d[k]; });
+  $$("[data-i18n-attr]").forEach(el=>{ const k=el.getAttribute("data-i18n-attr"); if(d[k]!=null) el.textContent=d[k]; });
+}
+
+function renderNav(){
+  const d=t();
+  const html = NAV.map(n=>`<a href="#${n.id}">${d[n.key]}</a>`).join("");
+  $("#navLinks").innerHTML = html;
+  $("#mnavLinks").innerHTML = NAV.map(n=>`<a href="#${n.id}" data-close-mnav>${d[n.key]}</a>`).join("");
+}
+
+function renderTrust(){
+  $("#trustStrip").innerHTML = t().trust.map(x=>
+    `<span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>${x}</span>`
+  ).join("");
+}
+
+function renderMarkets(){
+  const d=t();
+  $("#marketGrid").innerHTML = d.marketsCards.map(c=>`
+    <article class="mcard">
+      <span class="flag" aria-hidden="true">${c.flag}</span>
+      <h3>${c.name}</h3>
+      <p class="route">${c.route}</p>
+      <div class="meta">
+        <div><span>${d.labelMode}</span><span>${c.mode}</span></div>
+        <div><span>${d.labelTransit}</span><span class="ltr">${c.transit}</span></div>
+        <div><span>${d.labelIncoterms}</span><span class="incoterms">${c.incoterms.map(i=>`<span class="chip ltr">${i}</span>`).join("")}</span></div>
+      </div>
+    </article>`).join("");
+}
+
+/* product figure illustrations (inline SVG, theme-neutral) */
+function figSVG(kind){
+  const seeds = {
+    chickpea:["#E7D2A2","#D8BE88","#C9A86B"],
+    redlentil:["#E08A5B","#CF6B3C","#B85228"],
+    greenlentil:["#8FA86A","#728A4E","#5C7340"],
+    oil:["#F6D98B","#E3A94B","#D98E34"]
+  }[kind] || ["#E7D2A2","#D8BE88","#C9A86B"];
+  if(kind==="oil"){
+    return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="400" height="250" fill="#f3ead6"/>
+      <rect width="400" height="250" fill="url(#oilbg)"/>
+      <defs><linearGradient id="oilbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${seeds[0]}" stop-opacity=".4"/><stop offset="1" stop-color="${seeds[1]}" stop-opacity=".2"/></linearGradient></defs>
+      <g transform="translate(150,40)">
+        <rect x="18" y="40" width="64" height="150" rx="14" fill="${seeds[1]}"/>
+        <rect x="18" y="100" width="64" height="90" rx="14" fill="${seeds[2]}"/>
+        <rect x="36" y="10" width="28" height="34" rx="5" fill="#B9801F"/>
+        <rect x="26" y="120" width="48" height="48" rx="5" fill="#FBF4E2"/>
+        <circle cx="50" cy="140" r="10" fill="#1B4332"/>
+      </g></svg>`;
+  }
+  // scattered grains
+  let grains="";
+  for(let i=0;i<120;i++){
+    const x=20+Math.random()*360, y=20+Math.random()*210, c=seeds[Math.floor(Math.random()*3)];
+    const r=kind==="chickpea"?8+Math.random()*4:5+Math.random()*3;
+    if(kind==="chickpea") grains+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="${c}"/>`;
+    else grains+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(r+1).toFixed(1)}" ry="${(r-1.5).toFixed(1)}" fill="${c}" transform="rotate(${(Math.random()*180).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`;
+  }
+  return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="${seeds[0]}" opacity=".5"/>${grains}</svg>`;
+}
+
+function renderProducts(){
+  const d=t();
+  // filter tabs
+  const fkeys=["all","chickpeas","lentils","oil"];
+  $("#filterTabs").innerHTML = fkeys.map(k=>
+    `<button type="button" data-filter="${k}" aria-pressed="${k===activeFilter}">${d.filters[k]}</button>`).join("");
+  // grid
+  const list = PRODUCTS.filter(p=>activeFilter==="all"||p.cat===activeFilter);
+  $("#prodGrid").innerHTML = list.map(p=>{
+    const pd=d.products[p.id];
+    return `<article class="pcard" data-cat="${p.cat}">
+      <div class="pcard-fig">${figSVG(p.fig)}<span class="pcard-tag">${pd.tag}</span></div>
+      <div class="pcard-body">
+        <h3>${pd.name}</h3>
+        <div class="pcard-grade">${pd.grade}</div>
+        <div class="pcard-origin"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>${d.originLabel}: <span class="ltr">${p.origin}</span></div>
+        <div class="pcard-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-specs="${p.id}">${d.viewSpecs}</button>
+          <button type="button" class="btn btn-primary btn-sm" data-quote="${p.id}">${d.requestQuote}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderSteps(){
+  $("#steps").innerHTML = t().steps.map((s,i)=>`
+    <div class="step"><span class="num">${i+1}</span><h3>${s.t}</h3><p>${s.d}</p></div>`).join("");
+}
+
+function renderQuality(){
+  const d=t();
+  const arrow=`<svg class="flow-arrow flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+  $("#qFlow").innerHTML = d.qFlow.map((n,i)=>`<span class="flow-node">${n}</span>${i<d.qFlow.length-1?arrow:""}`).join("");
+  $("#docsList").innerHTML = d.qDocs.map(x=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>${x}</li>`).join("");
+}
+
+function renderAbout(){
+  const d=t();
+  $("#aboutBody").innerHTML = d.about.map(p=>`<p>${p}</p>`).join("");
+  $("#aboutStats").innerHTML = d.stats.map(s=>`<div class="stat"><div class="big ltr">${s.big}</div><div class="lbl">${s.lbl}</div></div>`).join("");
+}
+
+function renderFaq(){
+  $("#faqList").innerHTML = t().faq.map((f,i)=>`
+    <div class="acc" data-open="false">
+      <button type="button" class="acc-btn" aria-expanded="false" aria-controls="acc-${i}">
+        <span>${f.q}</span>
+        <svg class="pm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <div class="acc-panel" id="acc-${i}" role="region"><div class="acc-panel-inner">${f.a}</div></div>
+    </div>`).join("");
+}
+
+function renderForm(){
+  const d=t();
+  // products multiselect
+  $("#f_products").innerHTML = PRODUCTS.map(p=>
+    `<label><input type="checkbox" name="products" value="${d.products[p.id].name}">${d.products[p.id].name}</label>`).join("");
+  // country codes
+  $("#f_cc").innerHTML = COUNTRY_CODES.map(c=>`<option value="${c}"${c==="+90"?" selected":""}>${c}</option>`).join("");
+  // packaging
+  $("#f_pack").innerHTML = `<option value="">${d.selectPlaceholder}</option>`+d.packOptions.map(o=>`<option>${o}</option>`).join("");
+  // destination
+  $("#f_dest").innerHTML = `<option value="">${d.selectPlaceholder}</option>`+d.destOptions.map(o=>`<option>${o}</option>`).join("");
+  // incoterm
+  $("#f_incoterm").innerHTML = `<option value="">${d.selectPlaceholder}</option>`+INCOTERMS.map(o=>`<option>${o}</option>`).join("");
+}
+
+function renderFooter(){
+  const d=t();
+  $("#footNav").innerHTML = NAV.map(n=>`<li><a href="#${n.id}">${d[n.key]}</a></li>`).join("");
+  $("#footProducts").innerHTML = PRODUCTS.map(p=>`<li><a href="#products">${d.products[p.id].name}</a></li>`).join("");
+  $("#footMarkets").innerHTML = d.marketsCards.map(c=>`<li>${c.name}</li>`).join("");
+  $("#year").textContent = new Date().getFullYear();
+}
+
+function renderPrivacy(){
+  $("#privacyBody").innerHTML = t().privacyBody.map(p=>`<p>${p}</p>`).join("");
+}
+
+/* ---------- Spec drawer ---------- */
+function openDrawer(pid){
+  const d=t(); const p=PRODUCTS.find(x=>x.id===pid); if(!p) return;
+  currentDrawerProduct = pid;
+  const pd=d.products[pid];
+  $("#drawerName").textContent = pd.name;
+  $("#drawerGrade").textContent = pd.grade;
+  let rows="";
+  if(p.specKind==="pulse"){
+    const L=d.specPulse, V=d.specPulseVals;
+    const map=[["Origin",p.origin],["Caliber",p.calibers],["Crop",V.Crop],["Moisture",V.Moisture],["Purity",V.Purity],["Foreign",V.Foreign],["Broken",V.Broken],["Packaging",V.Packaging],["Truck",V.Truck],["MOQ",V.MOQ],["Incoterms",V.Incoterms]];
+    rows = map.map(([k,v])=>`<tr><th>${L[k]}</th><td class="${k==='Incoterms'||k==='Origin'?'ltr':''}">${v}</td></tr>`).join("");
+  } else {
+    const L=d.specOil, V=d.specOilVals;
+    const map=[["Type",V.Type],["Origin",p.origin],["FFA",V.FFA],["Peroxide",V.Peroxide],["MoistureV",V.MoistureV],["Packaging",V.Packaging],["Pallet",V.Pallet],["Shelf",V.Shelf],["MOQ",V.MOQ],["Incoterms",V.Incoterms]];
+    rows = map.map(([k,v])=>`<tr><th>${L[k]}</th><td class="${k==='Incoterms'||k==='Origin'?'ltr':''}">${v}</td></tr>`).join("");
+  }
+  $("#drawerSpecs").innerHTML = rows;
+  $("#drawerNote").textContent = d.specNote;
+  $("#drawerWa").href = waLink(d.waProductPrefix+" "+pd.name);
+  $("#drawerRoot").dataset.open="true";
+  document.body.style.overflow="hidden";
+  $("#drawerRoot .drawer-close").focus();
+}
+function closeDrawer(){ $("#drawerRoot").dataset.open="false"; document.body.style.overflow=""; currentDrawerProduct=null; }
+
+/* ---------- Quote prefill ---------- */
+function prefillQuote(pid){
+  const name = t().products[pid].name;
+  const cb = $$("#f_products input").find(i=>i.value===name);
+  if(cb) cb.checked=true;
+  closeDrawer();
+  document.getElementById("rfq").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------- Form logic ---------- */
+function collectForm(form){
+  const fd=new FormData(form);
+  const prods=fd.getAll("products");
+  return {
+    company:fd.get("company")||"", contact:fd.get("contact")||"", country:fd.get("country")||"",
+    email:fd.get("email")||"", phone:(fd.get("cc")||"")+" "+(fd.get("phone")||""),
+    products:prods, grade:fd.get("grade")||"", qty:fd.get("qty")||"", pack:fd.get("pack")||"",
+    dest:fd.get("dest")||"", incoterm:fd.get("incoterm")||"", date:fd.get("date")||"",
+    message:fd.get("message")||"", website:fd.get("website")||""
+  };
+}
+function validateForm(form){
+  let ok=true; const d=t();
+  $$(".field",form).forEach(f=>f.classList.remove("invalid"));
+  const req=["company","contact","country","email","phone","qty","dest"];
+  req.forEach(n=>{
+    const el=form.elements[n]; if(!el) return;
+    const field=el.closest(".field");
+    if(!el.value.trim()){ field&&field.classList.add("invalid"); ok=false; }
+  });
+  const email=form.elements["email"];
+  if(email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){ email.closest(".field").classList.add("invalid"); ok=false; }
+  if($$("#f_products input:checked").length===0){ $("#f_products").closest(".field").classList.add("invalid"); ok=false; }
+  const consent=form.elements["f_consent"]||document.getElementById("f_consent");
+  const consentErr=document.getElementById("consentErr");
+  if(!document.getElementById("f_consent").checked){ consentErr.style.display="block"; ok=false; } else { consentErr.style.display="none"; }
+  return ok;
+}
+function buildWaMessage(v){
+  const d=t();
+  const L=(k)=>d[k];
+  let lines=[d.waGreeting,""];
+  if(v.company) lines.push(L("fCompany")+": "+v.company);
+  if(v.contact) lines.push(L("fContact")+": "+v.contact);
+  if(v.country) lines.push(L("fCountry")+": "+v.country);
+  if(v.phone.trim()) lines.push(L("fPhone")+": "+v.phone);
+  if(v.email) lines.push(L("fEmail")+": "+v.email);
+  if(v.products.length) lines.push(L("fProducts")+": "+v.products.join(", "));
+  if(v.grade) lines.push(L("fGrade")+": "+v.grade);
+  if(v.qty) lines.push(L("fQty")+": "+v.qty);
+  if(v.pack) lines.push(L("fPack")+": "+v.pack);
+  if(v.dest) lines.push(L("fDest")+": "+v.dest);
+  if(v.incoterm) lines.push(L("fIncoterm")+": "+v.incoterm);
+  if(v.date) lines.push(L("fDate")+": "+v.date);
+  if(v.message) lines.push(L("fMessage")+": "+v.message);
+  return lines.join("\n");
+}
+
+/* ---------- Language switching ---------- */
+function setLang(lang, save=true){
+  if(!I18N[lang]) lang="en";
+  LANG=lang;
+  const d=I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = d.dir;
+  if(save) store("mira_lang", lang);
+  // toggle buttons
+  $$('.lang-switch button, .foot-lang button').forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  // re-render everything
+  applyStaticStrings();
+  renderNav(); renderTrust(); renderMarkets(); renderProducts(); renderSteps();
+  renderQuality(); renderAbout(); renderFaq(); renderForm(); renderFooter(); renderPrivacy();
+  // dynamic WA links
+  $("#waFloat").href = waLink(d.waGreeting);
+  $("#contactWa").href = waLink(d.waGreeting);
+  // if drawer open, re-render its contents
+  if(currentDrawerProduct) openDrawer(currentDrawerProduct);
+}
+
+/* ---------- Theme ---------- */
+function initTheme(){
+  const saved=store("mira_theme");
+  if(saved==="dark"||saved==="light") document.documentElement.setAttribute("data-theme",saved);
+  $("#themeBtn").addEventListener("click",()=>{
+    const cur=document.documentElement.getAttribute("data-theme");
+    const sysDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches;
+    const isDark = cur? cur==="dark" : sysDark;
+    const next= isDark? "light":"dark";
+    document.documentElement.setAttribute("data-theme",next);
+    store("mira_theme",next);
+  });
+}
+
+/* ---------- Event wiring ---------- */
+function wire(){
+  // language buttons
+  $$('.lang-switch button, .foot-lang button').forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+  // mobile nav
+  const mnav=$("#mnav");
+  $("#hamburger").addEventListener("click",()=>{ mnav.dataset.open="true"; $("#hamburger").setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; });
+  $$("[data-close-mnav]").forEach(el=>el.addEventListener("click",()=>{ mnav.dataset.open="false"; $("#hamburger").setAttribute("aria-expanded","false"); document.body.style.overflow=""; }));
+  document.addEventListener("click",e=>{ const a=e.target.closest("#mnavLinks a"); if(a){ mnav.dataset.open="false"; document.body.style.overflow=""; }});
+
+  // product delegation (grid re-renders, so delegate on document)
+  document.addEventListener("click",e=>{
+    const specBtn=e.target.closest("[data-specs]"); if(specBtn){ openDrawer(specBtn.dataset.specs); return; }
+    const quoteBtn=e.target.closest("[data-quote]"); if(quoteBtn){ prefillQuote(quoteBtn.dataset.quote); return; }
+    const filterBtn=e.target.closest("[data-filter]"); if(filterBtn){ activeFilter=filterBtn.dataset.filter; renderProducts(); return; }
+    const acc=e.target.closest(".acc-btn"); if(acc){ toggleAcc(acc); return; }
+  });
+
+  // drawer close
+  $$("[data-close-drawer]").forEach(el=>el.addEventListener("click",closeDrawer));
+  $("#drawerQuote").addEventListener("click",()=>{ if(currentDrawerProduct) prefillQuote(currentDrawerProduct); });
+
+  // privacy modal
+  const pm=$("#privacyModal");
+  document.addEventListener("click",e=>{ if(e.target.closest("[data-open-privacy]")){ e.preventDefault(); pm.dataset.open="true"; document.body.style.overflow="hidden"; }});
+  $$("[data-close-privacy]").forEach(el=>el.addEventListener("click",()=>{ pm.dataset.open="false"; document.body.style.overflow=""; }));
+
+  // esc closes overlays
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeDrawer(); pm.dataset.open="false"; mnav.dataset.open="false"; document.body.style.overflow=""; }});
+
+  // form submit
+  const form=$("#rfqForm");
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const v=collectForm(form);
+    if(v.website){ return; } // honeypot tripped: silently ignore
+    if(!validateForm(form)) return;
+    // [FORM ENDPOINT] — integrate Formspree/email here before launch.
+    $("#rfqFields").style.display="none";
+    $("#rfqSuccess").style.display="block";
+    $("#rfqSuccess").scrollIntoView({behavior:"smooth",block:"center"});
+    try{ form.reset(); }catch(e){}
+  });
+  // whatsapp from form
+  $("#rfqWhatsapp").addEventListener("click",()=>{
+    const v=collectForm(form);
+    if(v.website) return;
+    window.open(waLink(buildWaMessage(v)),"_blank","noopener");
+  });
+}
+
+function toggleAcc(btn){
+  const acc=btn.closest(".acc");
+  const panel=acc.querySelector(".acc-panel");
+  const open = acc.dataset.open==="true";
+  acc.dataset.open = String(!open);
+  btn.setAttribute("aria-expanded", String(!open));
+  panel.style.maxHeight = open ? "0" : panel.scrollHeight+"px";
+}
+
+/* ---------- Init ---------- */
+function detectInitialLang(){
+  const saved=store("mira_lang");
+  if(saved && I18N[saved]) return saved;
+  // suggest Arabic for Arabic browsers, never force
+  const nav=(navigator.language||"en").toLowerCase();
+  if(nav.startsWith("ar")) return "ar";
+  if(nav.startsWith("tr")) return "tr";
+  return "en";
+}
+
+initTheme();
+wire();
+setLang(detectInitialLang(), false);
+</script>
