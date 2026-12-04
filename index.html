@@ -1,4 +1,24 @@
-<title>Mira Agro</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mira Agro — Wholesale Pulses &amp; Sunflower Oil</title>
+<meta name="description" content="Wholesale supply of Kabuli chickpeas, red &amp; green lentils and refined sunflower oil from Gaziantep, Türkiye to Syria, Iraq and the UAE. Request a quote.">
+<meta name="theme-color" content="#1B4332">
+<!-- Social share previews (WhatsApp / LinkedIn / Facebook). Before launch, replace og:url and og:image with your final ABSOLUTE https URLs (relative paths do not preview). -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MIRA AGRO">
+<meta property="og:title" content="Mira Agro — Wholesale Chickpeas, Lentils &amp; Sunflower Oil">
+<meta property="og:description" content="Reliable bulk supply from Gaziantep, Türkiye to Syria, Iraq and the UAE — by truck and container.">
+<meta property="og:image" content="assets/og-cover.jpg">
+<meta property="og:url" content="https://example.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mira Agro — Wholesale Chickpeas, Lentils &amp; Sunflower Oil">
+<meta name="twitter:description" content="Reliable bulk supply from Gaziantep, Türkiye to Syria, Iraq and the UAE.">
+<meta name="twitter:image" content="assets/og-cover.jpg">
+<!-- Inline SVG favicon matching the Mira Agro mark -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%231B4332'/%3E%3Cpath d='M24 10c6 4 9 9 9 15 0 5-3.8 9-9 11-5.2-2-9-6-9-11 0-6 3-11 9-15Z' fill='%23D4A373'/%3E%3Cpath d='M24 13v23' stroke='%231B4332' stroke-width='1.4'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +51,7 @@
   --fg-faint:#848d98;
   --line:#e4ddd2;
   --line-strong:#d2c8b8;
+  --hairline:rgba(27,67,50,.12);
   --brand:var(--forest);
   --brand-contrast:#ffffff;
   --accent:var(--gold);
@@ -55,6 +76,7 @@
     --fg-faint:#7f8d85;
     --line:#26382e;
     --line-strong:#32493b;
+    --hairline:rgba(255,255,255,.12);
     --brand:#2f6b4d;
     --brand-contrast:#f2f7f3;
     --accent:#e0b589;
@@ -75,6 +97,7 @@
   --fg-faint:#7f8d85;
   --line:#26382e;
   --line-strong:#32493b;
+  --hairline:rgba(255,255,255,.12);
   --brand:#2f6b4d;
   --brand-contrast:#f2f7f3;
   --accent:#e0b589;
@@ -94,6 +117,7 @@ body{
   font-size:16px;line-height:1.6;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  margin:0;
 }
 html[lang="ar"] body{
   font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif;
@@ -105,8 +129,9 @@ html[lang="ar"] body{
 /* keep technical tokens LTR even in RTL */
 .ltr{direction:ltr;unicode-bidi:isolate}
 
-h1,h2,h3{text-wrap:balance;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
-h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
+h1,h2,h3{text-wrap:balance;line-height:1.14;margin:0;font-weight:700;letter-spacing:-.025em}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{letter-spacing:0}
+h2{font-size:clamp(1.65rem,3.8vw,2.55rem)}
 h3{font-size:1.2rem}
 p{margin:0}
 a{color:inherit;text-decoration:none}
@@ -214,12 +239,14 @@ html[dir="rtl"] .mnav-panel{transform:translateX(-100%)}
 .hero-kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;letter-spacing:.04em;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);padding:.4rem .85rem;border-radius:999px;margin-bottom:1.3rem}
 .hero-kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
-.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);color:#fff;letter-spacing:-.025em}
+.hero h1{font-size:clamp(2.35rem,5.4vw,3.95rem);color:#fff;letter-spacing:-.03em;line-height:1.07}
+html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.25}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero-sub{margin-top:1.1rem;font-size:clamp(1.02rem,1.6vw,1.2rem);color:#d9e2db;max-width:42ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
-.hero-visual{position:relative}
-.hero-visual svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 50px rgba(0,0,0,.4))}
+.hero-visual{position:relative;margin:0}
+.hero-visual img{width:100%;aspect-ratio:6/5;object-fit:cover;display:block;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.16)}
+.hero-visual::after{content:"";position:absolute;inset-block-end:-14px;inset-inline-end:-14px;width:58%;height:58%;border:2px solid rgba(212,163,115,.5);border-radius:var(--radius-lg);z-index:-1}
 
 /* trust strip */
 .trust{background:rgba(0,0,0,.18);border-block-start:1px solid rgba(255,255,255,.1)}
@@ -238,7 +265,7 @@ html[dir="rtl"] .mnav-panel{transform:translateX(-100%)}
 .mcard .flag{font-size:1.9rem;line-height:1}
 .mcard h3{font-size:1.1rem}
 .mcard .route{font-size:.88rem;color:var(--fg-muted)}
-.mcard .meta{margin-top:auto;display:flex;flex-direction:column;gap:.45rem;padding-top:.7rem;border-block-start:1px dashed var(--line-strong)}
+.mcard .meta{margin-top:auto;display:flex;flex-direction:column;gap:.55rem;padding-top:.85rem;border-block-start:1px solid var(--hairline)}
 .mcard .meta div{display:flex;justify-content:space-between;gap:.5rem;font-size:.82rem}
 .mcard .meta span:first-child{color:var(--fg-faint)}
 .mcard .meta span:last-child{font-weight:600;text-align:end}
@@ -264,9 +291,13 @@ html[dir="rtl"] .mnav-panel{transform:translateX(-100%)}
   display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;
 }
 .pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-.pcard-fig{aspect-ratio:16/10;position:relative;overflow:hidden}
+.pcard-fig{aspect-ratio:16/10;position:relative;overflow:hidden;background:var(--surface-2)}
+.pcard-fig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.pcard:hover .pcard-fig img{transform:scale(1.04)}
 .pcard-fig svg{width:100%;height:100%;display:block}
-.pcard-tag{position:absolute;inset-block-start:.8rem;inset-inline-start:.8rem;background:rgba(27,67,50,.92);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.05em;padding:.3rem .6rem;border-radius:7px;text-transform:uppercase}
+.pcard-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,15,.6) 0%,rgba(10,20,15,.1) 42%,transparent 70%);pointer-events:none}
+.pcard-tag{position:absolute;z-index:2;inset-block-start:.8rem;inset-inline-start:.8rem;background:rgba(27,67,50,.92);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.05em;padding:.3rem .6rem;border-radius:7px;text-transform:uppercase;backdrop-filter:blur(4px)}
+html[lang="ar"] .pcard-tag{letter-spacing:0}
 .pcard-body{padding:1.2rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
 .pcard-body h3{font-size:1.12rem}
 .pcard-grade{font-size:.86rem;color:var(--fg-muted)}
@@ -304,12 +335,13 @@ html[dir="rtl"] .drawer{transform:translateX(-100%)}
 .drawer-foot .btn{flex:1}
 
 /* ---------- Process steps ---------- */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;counter-reset:step}
-.step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.1rem;box-shadow:var(--shadow)}
-.step .num{width:38px;height:38px;border-radius:10px;background:var(--brand);color:var(--brand-contrast);display:inline-flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:.8rem}
-.step .sico{width:22px;height:22px;color:var(--accent-ink);margin-bottom:.6rem}
-.step h3{font-size:1rem;margin-bottom:.35rem}
-.step p{font-size:.85rem;color:var(--fg-muted)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 .9rem}
+.step .num{position:relative;z-index:2;width:52px;height:52px;border-radius:50%;background:var(--brand);color:var(--brand-contrast);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin-bottom:1.1rem;box-shadow:0 0 0 7px var(--bg);font-variant-numeric:tabular-nums}
+.step::before{content:"";position:absolute;top:25px;inset-inline-start:-50%;width:100%;height:2px;background:var(--line-strong);z-index:1}
+.step:first-child::before{display:none}
+.step h3{font-size:1rem;margin-bottom:.4rem}
+.step p{font-size:.85rem;color:var(--fg-muted);max-width:22ch}
 
 /* ---------- Quality ---------- */
 .q-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:start}
@@ -324,6 +356,19 @@ html[data-theme="dark"] .docs-list svg,html:not([data-theme="light"]) .docs-list
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.6rem;box-shadow:var(--shadow)}
 .panel h3{margin-bottom:.8rem}
 .panel p{color:var(--fg-muted);font-size:.93rem}
+
+/* ---------- Key metrics trust band ---------- */
+.metrics-band{background:linear-gradient(135deg,#143227 0%,#1B4332 58%,#0f291e 100%);color:#eaf1ec;position:relative;overflow:hidden}
+.metrics-band::before{content:"";position:absolute;inset-block-start:-40%;inset-inline-end:-10%;width:420px;height:420px;background:radial-gradient(circle,rgba(212,163,115,.18),transparent 70%);pointer-events:none}
+.metrics-band .wrap{padding-block:clamp(2.6rem,5vw,3.8rem);position:relative}
+.metrics-eyebrow{color:var(--gold);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:1.7rem}
+html[lang="ar"] .metrics-eyebrow{letter-spacing:0}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.metric{padding-inline-start:1.1rem;border-inline-start:2px solid rgba(212,163,115,.55)}
+.metric .mval{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.05}
+.metric .munit{color:var(--gold);font-weight:700;font-size:.95em}
+.metric .mlbl{margin-top:.55rem;font-size:.85rem;color:#a9c3b4;line-height:1.45}
+@media (max-width:640px){.metrics-grid{grid-template-columns:1fr 1fr;gap:1.4rem 1.1rem}}
 
 /* ---------- About ---------- */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
@@ -440,7 +485,14 @@ html[lang="ar"] .foot-col h4{letter-spacing:0}
   .hero-visual{max-width:460px}
   .market-grid{grid-template-columns:repeat(2,1fr)}
   .prod-grid{grid-template-columns:repeat(2,1fr)}
-  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr;max-width:440px;margin-inline:auto;gap:0}
+  .step{flex-direction:row;text-align:start;align-items:flex-start;gap:1.1rem;padding:0 0 1.9rem}
+  .step .num{margin-bottom:0;width:48px;height:48px;font-size:1rem;flex:none}
+  .step h3{margin-top:.55rem}
+  .step p{max-width:none}
+  .step::before{top:0;inset-inline-start:23px;width:2px;height:100%}
+  .step:first-child::before{display:block;top:24px;height:calc(100% - 24px)}
+  .step:last-child::before{height:24px}
   .q-grid,.about-grid,.rfq-grid{grid-template-columns:1fr}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
@@ -455,6 +507,8 @@ html[lang="ar"] .foot-col h4{letter-spacing:0}
   .nav-tools .lang-switch{display:none}
 }
 </style>
+</head>
+<body>
 
 <!-- ============ PAGE SHELL (content injected by JS i18n/render) ============ -->
 <header class="site-header">
@@ -510,40 +564,13 @@ html[lang="ar"] .foot-col h4{letter-spacing:0}
           <a href="#products" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" data-i18n="heroCta2"></a>
         </div>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <!-- stylised commodity illustration -->
-        <svg viewBox="0 0 420 360" role="img">
-          <defs>
-            <linearGradient id="jar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D98B"/><stop offset="1" stop-color="#E3A94B"/></linearGradient>
-            <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFE7D7"/><stop offset="1" stop-color="#D9CBB2"/></linearGradient>
-          </defs>
-          <ellipse cx="210" cy="330" rx="180" ry="22" fill="rgba(0,0,0,.25)"/>
-          <!-- oil bottle -->
-          <g transform="translate(40,70)">
-            <rect x="24" y="40" width="70" height="200" rx="16" fill="url(#jar)"/>
-            <rect x="24" y="120" width="70" height="120" rx="16" fill="#D98E34" opacity=".85"/>
-            <rect x="44" y="8" width="30" height="40" rx="6" fill="#B9801F"/>
-            <rect x="30" y="150" width="58" height="60" rx="6" fill="#FBF4E2"/>
-            <circle cx="59" cy="172" r="12" fill="#1B4332"/><path d="M59 162c5 3 7 6 7 10s-3 7-7 8c-4-1-7-4-7-8s2-7 7-10Z" fill="#D4A373"/>
-          </g>
-          <!-- 25kg bag -->
-          <g transform="translate(150,110)">
-            <path d="M20 20c0-8 8-14 20-14h60c12 0 20 6 20 14v170c0 8-8 14-20 14H40c-12 0-20-6-20-14Z" fill="url(#bag)" stroke="#C7B89A" stroke-width="2"/>
-            <rect x="20" y="70" width="120" height="70" fill="#1B4332" opacity=".92"/>
-            <text x="80" y="100" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="sans-serif">MIRA</text>
-            <text x="80" y="124" text-anchor="middle" fill="#D4A373" font-size="15" font-weight="700" font-family="sans-serif">25 KG</text>
-            <path d="M40 6c8-4 52-4 60 0" stroke="#A8976F" stroke-width="3" fill="none"/>
-          </g>
-          <!-- chickpea / lentil scoops -->
-          <g transform="translate(250,250)">
-            <ellipse cx="60" cy="40" rx="78" ry="30" fill="#CBB184"/>
-            <ellipse cx="60" cy="34" rx="78" ry="30" fill="#E0C79A"/>
-            <g fill="#C9A košta">
-              <circle cx="30" cy="30" r="7" fill="#D8BE88"/><circle cx="50" cy="26" r="7" fill="#E7D2A2"/><circle cx="72" cy="30" r="7" fill="#D8BE88"/><circle cx="92" cy="27" r="7" fill="#E7D2A2"/><circle cx="40" cy="40" r="7" fill="#E7D2A2"/><circle cx="62" cy="40" r="7" fill="#D8BE88"/><circle cx="83" cy="40" r="7" fill="#E7D2A2"/>
-            </g>
-          </g>
-        </svg>
-      </div>
+      <figure class="hero-visual">
+        <!-- Replace with your final hero photo (bulk pulses / 25 kg export sacks). Swap to assets/hero.jpg for a self-hosted image. onerror shows a branded fallback so the hero never looks broken. -->
+        <img src="https://images.unsplash.com/photo-1467453678174-768ec283a940?auto=format&fit=crop&w=1200&q=70"
+             alt="Bulk chickpeas and pulses ready for wholesale export packaging"
+             width="1200" height="1000" fetchpriority="high"
+             onerror="this.onerror=null;this.src=&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1000'%3E%3Crect width='1200' height='1000' fill='%23143227'/%3E%3Ccircle cx='600' cy='500' r='250' fill='%23D4A373' opacity='0.22'/%3E%3Cpath d='M600 320c95 62 142 142 142 238 0 80-60 142-142 172-82-30-142-92-142-172 0-96 47-176 142-238Z' fill='%23D4A373'/%3E%3C/svg%3E&quot;">
+      </figure>
     </div>
   </section>
   <div class="trust">
@@ -641,6 +668,14 @@ html[lang="ar"] .foot-col h4{letter-spacing:0}
           <p style="margin-top:1rem;font-size:.84rem;color:var(--fg-muted)" data-i18n="qDocsNote"></p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- KEY METRICS TRUST BAND -->
+  <section class="metrics-band" aria-label="Key metrics">
+    <div class="wrap">
+      <span class="metrics-eyebrow" data-i18n="metricsEyebrow"></span>
+      <div class="metrics-grid" id="metricsGrid"></div>
     </div>
   </section>
 
@@ -833,6 +868,13 @@ html[lang="ar"] .foot-col h4{letter-spacing:0}
    ============================================================ */
 "use strict";
 const WA_NUMBER = "905451332859";
+/* RFQ endpoint — leave "" to show the local success screen (no backend yet).
+   To go live, paste a Formspree or Web3Forms URL here, e.g.:
+     Formspree:  "https://formspree.io/f/xxxxxxxx"
+     Web3Forms:  "https://api.web3forms.com/submit"  (then add access_key below)
+   The form POSTs JSON; on any failure it falls back to WhatsApp so a lead is never lost. */
+const FORM_ENDPOINT = "";
+const WEB3FORMS_KEY = ""; // only needed if FORM_ENDPOINT is the Web3Forms URL
 
 /* ---------- Navigation ---------- */
 const NAV = [
@@ -845,18 +887,26 @@ const NAV = [
 ];
 
 /* ---------- Product data (specs reused across languages) ---------- */
+/* photo: swap these Unsplash placeholders for your final images (ideally local
+   assets/ photos). If a URL ever fails to load, imgFail() draws a branded SVG
+   fallback so a card is never blank. */
 const PRODUCTS = [
   {id:"chickpeas", cat:"chickpeas", flag:"🇹🇷", fig:"chickpea",
+   photo:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=800&q=70",
    specKind:"pulse",
    origin:"[Russia / Türkiye – confirm]",
    calibers:"[6+ mm / 7 mm / 8 mm – confirm]"},
   {id:"redsplit",  cat:"lentils", flag:"🇹🇷", fig:"redlentil", specKind:"pulse",
+   photo:"https://images.unsplash.com/photo-1612257998529-7f5b8c86f0a9?auto=format&fit=crop&w=800&q=70",
    origin:"[confirm]", calibers:"Football / Crimson"},
   {id:"redwhole",  cat:"lentils", flag:"🇹🇷", fig:"redlentil", specKind:"pulse",
+   photo:"https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=70",
    origin:"[confirm]", calibers:"[confirm]"},
   {id:"green",     cat:"lentils", flag:"🇹🇷", fig:"greenlentil", specKind:"pulse",
+   photo:"https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=800&q=70",
    origin:"[confirm]", calibers:"[Large / Medium]"},
   {id:"oil",       cat:"oil", flag:"🇹🇷", fig:"oil", specKind:"oil",
+   photo:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=70",
    origin:"[confirm]", calibers:"[refined / deodorized / winterized]"}
 ];
 
@@ -947,6 +997,13 @@ const I18N = {
       {big:"4", lbl:"Active markets"},
       {big:"[STORAGE CAPACITY]", lbl:"Storage capacity (tons)"},
       {big:"22.5 t", lbl:"Per truck load"}
+    ],
+    metricsEyebrow:"Mira Agro in numbers",
+    metrics:[
+      {val:"3", lbl:"Core product lines — chickpeas, lentils, sunflower oil"},
+      {val:"4", lbl:"Active export & domestic markets"},
+      {val:"22.5", unit:" t", lbl:"Standard truck load (≈ 900 × 25 kg bags)"},
+      {val:"24", unit:" h", lbl:"Target quote response time [confirm]"}
     ],
     faqEyebrow:"FAQ", faqTitle:"Questions wholesale buyers ask",
     faq:[
@@ -1063,6 +1120,13 @@ const I18N = {
       {big:"[DEPOLAMA KAPASİTESİ]", lbl:"Depolama kapasitesi (ton)"},
       {big:"22,5 t", lbl:"Kamyon başına yük"}
     ],
+    metricsEyebrow:"Rakamlarla Mira Agro",
+    metrics:[
+      {val:"3", lbl:"Ana ürün hattı — nohut, mercimek, ayçiçek yağı"},
+      {val:"4", lbl:"Aktif ihracat ve yurt içi pazar"},
+      {val:"22,5", unit:" t", lbl:"Standart kamyon yükü (≈ 900 × 25 kg çuval)"},
+      {val:"24", unit:" s", lbl:"Hedef teklif yanıt süresi [teyit]"}
+    ],
     faqEyebrow:"SSS", faqTitle:"Toptancıların sorduğu sorular",
     faq:[
       {q:"Minimum sipariş miktarınız (MOQ) nedir?", a:"MOQ genellikle bir dolu kamyondur ([1 kamyon] ≈ 22,5 t). Konteyner ve karışık yükler talep üzerine görüşülebilir."},
@@ -1177,6 +1241,13 @@ const I18N = {
       {big:"4", lbl:"أسواق نشطة"},
       {big:"[سعة التخزين]", lbl:"سعة التخزين (طن)"},
       {big:"22.5 طن", lbl:"حمولة الشاحنة الواحدة"}
+    ],
+    metricsEyebrow:"ميرا أغرو بالأرقام",
+    metrics:[
+      {val:"3", lbl:"خطوط منتجات أساسية — حمص، عدس، زيت دوار الشمس"},
+      {val:"4", lbl:"أسواق تصدير ومحلية نشطة"},
+      {val:"22.5", unit:" طن", lbl:"حمولة الشاحنة القياسية (≈ 900 × كيس 25 كجم)"},
+      {val:"24", unit:" ساعة", lbl:"زمن الاستجابة المستهدف لعرض السعر [للتأكيد]"}
     ],
     faqEyebrow:"الأسئلة الشائعة", faqTitle:"أسئلة يطرحها مشترو الجملة",
     faq:[
@@ -1303,6 +1374,14 @@ function figSVG(kind){
   return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="${seeds[0]}" opacity=".5"/>${grains}</svg>`;
 }
 
+/* Graceful image fallback: swap a failed <img> for the inline SVG motif,
+   keeping the category tag and gradient overlay intact. */
+function imgFail(img,kind){
+  img.onerror=null;
+  img.insertAdjacentHTML("afterend", figSVG(kind));
+  img.remove();
+}
+
 function renderProducts(){
   const d=t();
   // filter tabs
@@ -1314,7 +1393,7 @@ function renderProducts(){
   $("#prodGrid").innerHTML = list.map(p=>{
     const pd=d.products[p.id];
     return `<article class="pcard" data-cat="${p.cat}">
-      <div class="pcard-fig">${figSVG(p.fig)}<span class="pcard-tag">${pd.tag}</span></div>
+      <div class="pcard-fig"><img src="${p.photo}" alt="${pd.name} — ${pd.tag}" loading="lazy" decoding="async" onerror="imgFail(this,'${p.fig}')"><span class="pcard-tag">${pd.tag}</span></div>
       <div class="pcard-body">
         <h3>${pd.name}</h3>
         <div class="pcard-grade">${pd.grade}</div>
@@ -1344,6 +1423,11 @@ function renderAbout(){
   const d=t();
   $("#aboutBody").innerHTML = d.about.map(p=>`<p>${p}</p>`).join("");
   $("#aboutStats").innerHTML = d.stats.map(s=>`<div class="stat"><div class="big ltr">${s.big}</div><div class="lbl">${s.lbl}</div></div>`).join("");
+}
+
+function renderMetrics(){
+  $("#metricsGrid").innerHTML = t().metrics.map(m=>`
+    <div class="metric"><div class="mval ltr">${m.val}${m.unit?`<span class="munit">${m.unit}</span>`:""}</div><div class="mlbl">${m.lbl}</div></div>`).join("");
 }
 
 function renderFaq(){
@@ -1481,7 +1565,7 @@ function setLang(lang, save=true){
   // re-render everything
   applyStaticStrings();
   renderNav(); renderTrust(); renderMarkets(); renderProducts(); renderSteps();
-  renderQuality(); renderAbout(); renderFaq(); renderForm(); renderFooter(); renderPrivacy();
+  renderQuality(); renderMetrics(); renderAbout(); renderFaq(); renderForm(); renderFooter(); renderPrivacy();
   // dynamic WA links
   $("#waFloat").href = waLink(d.waGreeting);
   $("#contactWa").href = waLink(d.waGreeting);
@@ -1535,16 +1619,33 @@ function wire(){
 
   // form submit
   const form=$("#rfqForm");
-  form.addEventListener("submit",e=>{
+  form.addEventListener("submit",async e=>{
     e.preventDefault();
     const v=collectForm(form);
-    if(v.website){ return; } // honeypot tripped: silently ignore
+    if(v.website){ return; } // honeypot tripped: silently ignore bots
     if(!validateForm(form)) return;
-    // [FORM ENDPOINT] — integrate Formspree/email here before launch.
-    $("#rfqFields").style.display="none";
-    $("#rfqSuccess").style.display="block";
-    $("#rfqSuccess").scrollIntoView({behavior:"smooth",block:"center"});
-    try{ form.reset(); }catch(e){}
+    const showSuccess=()=>{
+      $("#rfqFields").style.display="none";
+      $("#rfqSuccess").style.display="block";
+      $("#rfqSuccess").scrollIntoView({behavior:"smooth",block:"center"});
+      try{ form.reset(); }catch(_){}
+    };
+    // No backend wired yet → confirm locally so the demo works out of the box.
+    if(!FORM_ENDPOINT){ showSuccess(); return; }
+    const submitBtn=form.querySelector('button[type="submit"]');
+    const orig=submitBtn.textContent; submitBtn.disabled=true; submitBtn.textContent="…";
+    try{
+      const payload={...v, products:v.products.join(", "), lang:LANG, _subject:"Mira Agro RFQ — "+(v.company||"")};
+      if(WEB3FORMS_KEY) payload.access_key=WEB3FORMS_KEY;
+      const res=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify(payload)});
+      if(!res.ok) throw new Error("endpoint "+res.status);
+      showSuccess();
+    }catch(err){
+      // Endpoint unavailable — fall back to WhatsApp so the lead is never lost.
+      window.open(waLink(buildWaMessage(v)),"_blank","noopener");
+    }finally{
+      submitBtn.disabled=false; submitBtn.textContent=orig;
+    }
   });
   // whatsapp from form
   $("#rfqWhatsapp").addEventListener("click",()=>{
@@ -1578,3 +1679,5 @@ initTheme();
 wire();
 setLang(detectInitialLang(), false);
 </script>
+</body>
+</html>
