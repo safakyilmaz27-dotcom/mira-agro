@@ -298,6 +298,13 @@ html[lang="ar"] .hero h1{letter-spacing:0;line-height:1.25}
 .pcard-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,15,.6) 0%,rgba(10,20,15,.1) 42%,transparent 70%);pointer-events:none}
 .pcard-tag{position:absolute;z-index:2;inset-block-start:.8rem;inset-inline-start:.8rem;background:rgba(27,67,50,.92);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.05em;padding:.3rem .6rem;border-radius:7px;text-transform:uppercase;backdrop-filter:blur(4px)}
 html[lang="ar"] .pcard-tag{letter-spacing:0}
+.pcard-fig[data-specs]{cursor:pointer}
+.pcard-fig[data-specs]:focus-visible{outline:3px solid var(--accent,#c9a227);outline-offset:-3px}
+.pcard-play{position:absolute;z-index:3;inset-block-end:.8rem;inset-inline-end:.8rem;width:46px;height:46px;border-radius:50%;background:rgba(27,67,50,.92);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(10,20,15,.35);backdrop-filter:blur(4px);transition:transform .25s ease,background .25s ease}
+.pcard-play svg{width:20px;height:20px;margin-inline-start:2px}
+.pcard-fig.has-video:hover .pcard-play{transform:scale(1.1);background:var(--accent,#c9a227)}
+.drawer-media{margin-block-end:1.1rem}
+.drawer-media video{width:100%;border-radius:var(--radius,12px);display:block;background:#000;max-height:60vh}
 .pcard-body{padding:1.2rem 1.25rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
 .pcard-body h3{font-size:1.12rem}
 .pcard-grade{font-size:.86rem;color:var(--fg-muted)}
@@ -777,7 +784,7 @@ html[lang="ar"] .foot-col h4{letter-spacing:0}
           </div>
           <div class="contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="m3 6 9 7 9-7"/></svg>
-            <div><div class="lbl" data-i18n="cEmail"></div><span class="val ltr">[info@yourdomain.com]</span></div>
+            <div><div class="lbl" data-i18n="cEmail"></div><a class="val ltr" href="mailto:batuline27@gmail.com">batuline27@gmail.com</a></div>
           </div>
           <div class="contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -836,7 +843,7 @@ html[lang="ar"] .foot-col h4{letter-spacing:0}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="20" height="20" style="display:block;margin:auto"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <div class="drawer-body"><table class="spec-table"><tbody id="drawerSpecs"></tbody></table><div class="spec-note" id="drawerNote"></div></div>
+    <div class="drawer-body"><div id="drawerMedia" class="drawer-media"></div><table class="spec-table"><tbody id="drawerSpecs"></tbody></table><div class="spec-note" id="drawerNote"></div></div>
     <div class="drawer-foot">
       <button type="button" class="btn btn-primary" id="drawerQuote" data-i18n="drawerQuote"></button>
       <a class="btn btn-accent" id="drawerWa" target="_blank" rel="noopener" data-i18n="drawerWa"></a>
@@ -892,15 +899,16 @@ const NAV = [
    fallback so a card is never blank. */
 const PRODUCTS = [
   {id:"chickpeas", cat:"chickpeas", flag:"🇹🇷", fig:"chickpea",
-   photo:"https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=800&q=70",
+   photo:"assets/chickpeas.jpeg",
+   video:"assets/mira-agro.mp4",
    specKind:"pulse",
    origin:"[Russia / Türkiye – confirm]",
    calibers:"[6+ mm / 7 mm / 8 mm – confirm]"},
   {id:"redsplit",  cat:"lentils", flag:"🇹🇷", fig:"redlentil", specKind:"pulse",
-   photo:"https://images.unsplash.com/photo-1612257998529-7f5b8c86f0a9?auto=format&fit=crop&w=800&q=70",
+   photo:"assets/red-split.jpeg",
    origin:"[confirm]", calibers:"Football / Crimson"},
   {id:"redwhole",  cat:"lentils", flag:"🇹🇷", fig:"redlentil", specKind:"pulse",
-   photo:"https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=70",
+   photo:"assets/red-whole.jpeg",
    origin:"[confirm]", calibers:"[confirm]"},
   {id:"green",     cat:"lentils", flag:"🇹🇷", fig:"greenlentil", specKind:"pulse",
    photo:"https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=800&q=70",
@@ -949,7 +957,7 @@ const I18N = {
       green:{name:"Green Lentils", grade:"Large / Medium", tag:"Lentils"},
       oil:{name:"Refined Sunflower Oil", grade:"Refined · deodorized · winterized", tag:"Sunflower Oil"}
     },
-    viewSpecs:"View Specs", requestQuote:"Request Quote", originLabel:"Origin",
+    viewSpecs:"View Specs", requestQuote:"Request Quote", originLabel:"Origin", playVideo:"Watch video",
     specPulse:{
       Origin:"Origin", Caliber:"Caliber / size", Crop:"Crop year", Moisture:"Moisture % (max)", Purity:"Purity % (min)",
       Foreign:"Foreign matter % (max)", Broken:"Broken / split % (max)", Packaging:"Packaging", Truck:"Truck load", MOQ:"MOQ", Incoterms:"Incoterms"
@@ -1041,7 +1049,7 @@ const I18N = {
     privacyBody:[
       "This notice explains, in summary, how Mira Agro processes personal data submitted through this website under Türkiye's Law on the Protection of Personal Data (KVKK, Law No. 6698).",
       "[Data controller: MIRA AGRO — legal entity details to be confirmed.] Data you submit through the quote form (name, company, contact details, requirement) is used solely to respond to your inquiry and is not sold or shared with third parties for marketing.",
-      "[Retention period, legal basis, and your rights of access, correction and erasure to be detailed here before launch. Contact: [info@yourdomain.com].]"
+      "[Retention period, legal basis, and your rights of access, correction and erasure to be detailed here before launch. Contact: batuline27@gmail.com.]"
     ]
   },
 
@@ -1079,7 +1087,7 @@ const I18N = {
       green:{name:"Yeşil Mercimek", grade:"İri / Orta", tag:"Mercimek"},
       oil:{name:"Rafine Ayçiçek Yağı", grade:"Rafine · deodorize · vinterize", tag:"Ayçiçek Yağı"}
     },
-    viewSpecs:"Teknik Özellikler", requestQuote:"Teklif İste", originLabel:"Menşe",
+    viewSpecs:"Teknik Özellikler", requestQuote:"Teklif İste", originLabel:"Menşe", playVideo:"Videoyu izle",
     specPulse:{Origin:"Menşe", Caliber:"Kalibre / boyut", Crop:"Hasat yılı", Moisture:"Nem % (maks)", Purity:"Saflık % (min)",
       Foreign:"Yabancı madde % (maks)", Broken:"Kırık / çatlak % (maks)", Packaging:"Ambalaj", Truck:"Kamyon yükü", MOQ:"Min. sipariş", Incoterms:"Incoterms"},
     specPulseVals:{Crop:"[HASAT YILI]", Moisture:"[MAKS %]", Purity:"[MIN %]", Foreign:"[MAKS %]", Broken:"[MAKS %]",
@@ -1163,7 +1171,7 @@ const I18N = {
     privacyBody:[
       "Bu bildirim, bu web sitesi üzerinden gönderilen kişisel verilerin Mira Agro tarafından 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında nasıl işlendiğini özetler.",
       "[Veri sorumlusu: MIRA AGRO — tüzel kişilik bilgileri teyit edilecek.] Teklif formu aracılığıyla gönderdiğiniz veriler (ad, firma, iletişim bilgileri, gereksinim) yalnızca talebinize yanıt vermek için kullanılır; pazarlama amacıyla üçüncü taraflarla satılmaz veya paylaşılmaz.",
-      "[Saklama süresi, hukuki dayanak ve erişim, düzeltme, silme haklarınız lansmandan önce burada ayrıntılandırılacaktır. İletişim: [info@yourdomain.com].]"
+      "[Saklama süresi, hukuki dayanak ve erişim, düzeltme, silme haklarınız lansmandan önce burada ayrıntılandırılacaktır. İletişim: batuline27@gmail.com.]"
     ]
   },
 
@@ -1201,7 +1209,7 @@ const I18N = {
       green:{name:"عدس أخضر", grade:"كبير / متوسط", tag:"العدس"},
       oil:{name:"زيت دوار الشمس المكرّر", grade:"مكرّر · منزوع الروائح · مُشتّى", tag:"زيت دوار الشمس"}
     },
-    viewSpecs:"عرض المواصفات", requestQuote:"اطلب عرض سعر", originLabel:"المنشأ",
+    viewSpecs:"عرض المواصفات", requestQuote:"اطلب عرض سعر", originLabel:"المنشأ", playVideo:"شاهد الفيديو",
     specPulse:{Origin:"المنشأ", Caliber:"الحجم / المقاس", Crop:"سنة المحصول", Moisture:"الرطوبة % (حد أقصى)", Purity:"النقاء % (حد أدنى)",
       Foreign:"المواد الغريبة % (حد أقصى)", Broken:"المكسور / المجروش % (حد أقصى)", Packaging:"التعبئة", Truck:"حمولة الشاحنة", MOQ:"الحد الأدنى للطلب", Incoterms:"Incoterms"},
     specPulseVals:{Crop:"[سنة المحصول]", Moisture:"[حد أقصى %]", Purity:"[حد أدنى %]", Foreign:"[حد أقصى %]", Broken:"[حد أقصى %]",
@@ -1285,7 +1293,7 @@ const I18N = {
     privacyBody:[
       "يوضّح هذا الإشعار باختصار كيفية معالجة ميرا أغرو للبيانات الشخصية المُرسَلة عبر هذا الموقع بموجب قانون حماية البيانات الشخصية التركي (KVKK، القانون رقم 6698).",
       "[مراقب البيانات: MIRA AGRO — تفاصيل الكيان القانوني للتأكيد.] تُستخدَم البيانات التي ترسلها عبر نموذج العرض (الاسم، الشركة، بيانات التواصل، المتطلب) للردّ على استفسارك فقط، ولا تُباع أو تُشارَك مع أطراف ثالثة لأغراض تسويقية.",
-      "[مدة الاحتفاظ والأساس القانوني وحقوقك في الوصول والتصحيح والمحو ستُفصَّل هنا قبل الإطلاق. للتواصل: [info@yourdomain.com].]"
+      "[مدة الاحتفاظ والأساس القانوني وحقوقك في الوصول والتصحيح والمحو ستُفصَّل هنا قبل الإطلاق. للتواصل: batuline27@gmail.com.]"
     ]
   }
 };
@@ -1393,7 +1401,7 @@ function renderProducts(){
   $("#prodGrid").innerHTML = list.map(p=>{
     const pd=d.products[p.id];
     return `<article class="pcard" data-cat="${p.cat}">
-      <div class="pcard-fig"><img src="${p.photo}" alt="${pd.name} — ${pd.tag}" loading="lazy" decoding="async" onerror="imgFail(this,'${p.fig}')"><span class="pcard-tag">${pd.tag}</span></div>
+      <div class="pcard-fig${p.video?' has-video':''}" data-specs="${p.id}" role="button" tabindex="0" aria-label="${pd.name}${p.video?' — '+d.playVideo:''}"><img src="${p.photo}" alt="${pd.name} — ${pd.tag}" loading="lazy" decoding="async" onerror="imgFail(this,'${p.fig}')"><span class="pcard-tag">${pd.tag}</span>${p.video?`<span class="pcard-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>`:""}</div>
       <div class="pcard-body">
         <h3>${pd.name}</h3>
         <div class="pcard-grade">${pd.grade}</div>
@@ -1475,6 +1483,13 @@ function openDrawer(pid){
   const pd=d.products[pid];
   $("#drawerName").textContent = pd.name;
   $("#drawerGrade").textContent = pd.grade;
+  const media=$("#drawerMedia");
+  if(p.video){
+    media.innerHTML = `<video src="${p.video}" controls playsinline preload="metadata" poster="${p.photo}"></video>`;
+    media.style.display="block";
+  } else {
+    media.innerHTML=""; media.style.display="none";
+  }
   let rows="";
   if(p.specKind==="pulse"){
     const L=d.specPulse, V=d.specPulseVals;
@@ -1492,7 +1507,7 @@ function openDrawer(pid){
   document.body.style.overflow="hidden";
   $("#drawerRoot .drawer-close").focus();
 }
-function closeDrawer(){ $("#drawerRoot").dataset.open="false"; document.body.style.overflow=""; currentDrawerProduct=null; }
+function closeDrawer(){ const m=$("#drawerMedia"); if(m) m.innerHTML=""; $("#drawerRoot").dataset.open="false"; document.body.style.overflow=""; currentDrawerProduct=null; }
 
 /* ---------- Quote prefill ---------- */
 function prefillQuote(pid){
@@ -1603,6 +1618,12 @@ function wire(){
     const quoteBtn=e.target.closest("[data-quote]"); if(quoteBtn){ prefillQuote(quoteBtn.dataset.quote); return; }
     const filterBtn=e.target.closest("[data-filter]"); if(filterBtn){ activeFilter=filterBtn.dataset.filter; renderProducts(); return; }
     const acc=e.target.closest(".acc-btn"); if(acc){ toggleAcc(acc); return; }
+  });
+  // keyboard: open drawer from a focused product image
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Enter" && e.key!==" ") return;
+    const fig=e.target.closest(".pcard-fig[data-specs]");
+    if(fig){ e.preventDefault(); openDrawer(fig.dataset.specs); }
   });
 
   // drawer close
